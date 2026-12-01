@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu web por 50 € — moderniza.ai</title>
+<meta name="description" content="Una web para tu negocio por 50 €: landing adaptada al móvil, un año de dominio incluido y un mes de cambios gratis. Entrega en menos de una semana. Solo 50 plazas.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F3F1EC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tu web por 50 € — moderniza.ai">
+<meta property="og:description" content="Landing para tu negocio con un año de dominio y un mes de cambios incluidos. Solo 50 plazas.">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315171A'/%3E%3Crect x='19' y='6' width='7' height='20' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#F3F1EC;
+    --paper-2:#E7E3DA;
+    --white:#FFFFFF;
+    --ink:#15171A;
+    --ink-60:rgba(20,18,16,.62);
+    --ink-40:rgba(20,18,16,.40);
+    --rule:rgba(20,18,16,.16);
+    --rule-soft:rgba(20,18,16,.08);
+    --accent:#FF5A1F;
+    --serif:Rockwell,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Bitstream Charter",Charter,"Times New Roman",serif;
+    --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;
+    --sans:Bahnschrift,"Avenir Next","Segoe UI","Helvetica Neue",Helvetica,"DejaVu Sans",sans-serif;
+    --gut:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:clamp(17px,1.05vw + 14px,20px);
+    line-height:1.55;
+    letter-spacing:.005em;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* textura de papel + retícula de fondo */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(to right,var(--rule-soft) 1px,transparent 1px);
+    background-size:calc(100% / 6) 100%;
+    opacity:.75;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:radial-gradient(rgba(20,18,16,.16) .5px,transparent .5px);
+    background-size:3px 3px;
+    mix-blend-mode:multiply;
+  }
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:#fff}
+
+  .mono{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-40);
+  }
+
+  /* ---------- topbar ---------- */
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:18px;padding-bottom:16px;flex-wrap:wrap}
+  .brandmark{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+  .chip{width:13px;height:13px;background:var(--white);border:1px solid var(--ink);display:inline-block}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(46px,9vw,104px) 0 clamp(40px,6vw,72px);border-bottom:1px solid var(--rule)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+  h1{
+    margin:0;
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:clamp(34px,7.4vw,64px);
+    line-height:.98;
+    letter-spacing:-.04em;
+    overflow-wrap:break-word;
+  }
+  h1 .f{color:var(--ink);position:relative}
+  h1 .f::after{
+    content:"";position:absolute;left:0;right:0;bottom:.08em;height:.06em;background:var(--accent);
+    transform:scaleX(0);transform-origin:left;animation:rule .9s .5s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  @keyframes rule{to{transform:scaleX(1)}}
+  .lede{margin:clamp(20px,2.6vw,28px) 0 0;max-width:34ch;font-size:clamp(19px,1.2vw + 15px,25px);line-height:1.42}
+  .lede em{font-style:italic}
+  .hero-meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+
+  .cta{
+    display:inline-flex;align-items:center;gap:12px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);text-decoration:none;
+    padding:15px 22px;border:1px solid var(--ink);
+    transition:background .25s ease,color .25s ease,transform .25s ease;
+  }
+  .cta:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translate3d(0,-2px,0)}
+  .cta svg{display:block}
+
+  /* specimen card */
+  .specimen{
+    background:var(--white);
+    border:1px solid var(--rule);
+    padding:clamp(18px,2.4vw,26px);
+    box-shadow:
+      0 1px 0 rgba(20,18,16,.06),
+      clamp(10px,2vw,22px) clamp(10px,2vw,22px) 0 var(--paper-2),
+      calc(clamp(10px,2vw,22px) + 1px) calc(clamp(10px,2vw,22px) + 1px) 0 var(--rule);
+  }
+  .specimen .swatch{aspect-ratio:4/3;width:100%;background:#fff;border:1px solid var(--rule);position:relative;overflow:hidden}
+  .specimen .swatch svg{position:absolute;inset:0;width:100%;height:100%}
+  .spec-rows{margin-top:16px;border-top:1px solid var(--rule)}
+  .spec-rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--rule-soft);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60)}
+  .spec-rows div b{color:var(--ink);font-weight:500}
+  .spec-note{margin:14px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink-60);font-style:italic}
+
+  /* ---------- secciones ---------- */
+  section{border-bottom:1px solid var(--rule);padding:clamp(46px,7vw,92px) 0}
+  .sec-grid{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+  .sec-head{position:sticky;top:26px;align-self:start}
+  .sec-head h2{margin:8px 0 0;font-family:var(--sans);font-weight:600;font-size:clamp(23px,1.6vw + 16px,32px);letter-spacing:-.02em;line-height:1.1}
+  .num{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--accent)}
+
+  .items{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .item{background:var(--paper);padding:clamp(20px,2.6vw,30px);transition:background .3s ease}
+  .item:hover{background:var(--white)}
+  .item h3{margin:0;font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+  .item h3 .ico{flex:0 0 auto;color:var(--accent)}
+  .item p{margin:10px 0 0;font-size:16.5px;line-height:1.5;color:var(--ink-60);max-width:52ch}
+  @media(min-width:760px){.items{grid-template-columns:1fr 1fr}}
+
+  .steps{counter-reset:s;display:grid;gap:0}
+  .step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,30px);padding:clamp(20px,2.6vw,28px) 0;border-top:1px solid var(--rule)}
+  .step:first-child{border-top:0;padding-top:0}
+  .step .big{font-family:var(--sans);font-weight:600;font-size:clamp(30px,3.4vw,46px);line-height:.9;letter-spacing:-.03em;color:var(--ink);opacity:.18}
+  .step h3{margin:0;font-family:var(--sans);font-size:17.5px;font-weight:600;letter-spacing:-.01em}
+  .step p{margin:9px 0 0;font-size:17px;line-height:1.5;color:var(--ink-60);max-width:56ch}
+
+  .about p{margin:0 0 18px;font-size:clamp(18px,.9vw + 15px,22px);line-height:1.5;max-width:56ch}
+  .about p:last-child{margin-bottom:0}
+  .about strong{font-weight:400;background:linear-gradient(transparent 62%,rgba(255,90,31,.22) 62%)}
+
+  /* ---------- contacto ---------- */
+  .contact{border-bottom:0;padding-bottom:clamp(54px,8vw,110px)}
+  .mailto{
+    display:inline-block;text-decoration:none;
+    font-family:var(--sans);font-weight:600;letter-spacing:-.025em;
+    font-size:clamp(23px,4.3vw,54px);line-height:1.08;
+    overflow-wrap:break-word;word-break:break-word;max-width:100%;
+    background-image:linear-gradient(var(--accent),var(--accent));
+    background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;
+    transition:background-size .4s cubic-bezier(.16,1,.3,1),color .3s ease;
+  }
+  .mailto:hover{color:var(--accent);background-size:100% 2px}
+  .contact .note{margin:22px 0 0;color:var(--ink-60);max-width:44ch;font-size:17px}
+
+  footer{border-top:1px solid var(--rule);background:var(--white)}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+
+  /* ---------- motion ---------- */
+  .rise{opacity:0;transform:translate3d(0,14px,0);animation:rise .8s cubic-bezier(.16,1,.3,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}.d4{animation-delay:.32s}.d5{animation-delay:.41s}
+  .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .rise,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+    h1 .f::after{animation:none;transform:scaleX(1)}
+  }
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:34px;align-items:start}
+    .sec-grid{grid-template-columns:1fr;gap:20px}
+    .sec-head{position:static}
+    body::before{background-size:calc(100% / 3) 100%}
+  }
+
+  .price{font-family:var(--sans);font-weight:600;letter-spacing:-.04em;font-size:clamp(64px,13vw,128px);line-height:.9;margin:0}
+  .price small{display:block;margin-top:.35em;font-size:.26em;white-space:nowrap;letter-spacing:-.01em;color:var(--ink-60);font-weight:500;margin-left:.2em}
+  .badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--accent);color:#fff;padding:6px 10px}
+  .incl{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  .incl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,.6vw + 15px,20px);line-height:1.45}
+  .incl li svg{margin-top:5px;color:var(--accent)}
+  .incl li span small{display:block;color:var(--ink-60);font-size:.85em;margin-top:2px}
+  .faq details{border-top:1px solid var(--rule);padding:16px 0}
+  .faq details:last-child{border-bottom:1px solid var(--rule)}
+  .faq summary{cursor:pointer;font-family:var(--sans);font-weight:600;font-size:17.5px;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--mono);color:var(--accent);flex:0 0 auto}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq p{margin:10px 0 0;color:var(--ink-60);font-size:17px;line-height:1.5;max-width:60ch}
+  .shots{display:grid;gap:clamp(14px,2vw,22px);grid-template-columns:1fr}
+  .shots .shot{display:block;background:var(--white);border:1px solid var(--rule);padding:10px}
+  .shots img{display:block;width:100%;height:auto;border:1px solid var(--rule-soft)}
+  .shots span{display:block;margin-top:10px}
+  .shots{grid-template-columns:1fr 1fr}@media(min-width:760px){.shots{grid-template-columns:repeat(4,1fr)}}
+  .contact .mailto{font-size:clamp(20px,3vw,36px)}
+  .back{text-decoration:none}
+  .back:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brandmark back" href="https://www.instagram.com/moderniza.ia/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 280" width="150" height="39" aria-label="moderniza.ai" role="img"><path d="M91 200 V100" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M91 141.0 A30 30 0 0 1 151 141.0 V200" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M151 141.0 A30 30 0 0 1 211 141.0 V200" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><circle cx="287" cy="150" r="39.0" fill="none" stroke="#15171A" stroke-width="22"/><circle cx="402" cy="150" r="39.0" fill="none" stroke="#15171A" stroke-width="22"/><path d="M441 55 V200" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M556 150 A39.0 39.0 0 1 0 547.73 174.01" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><rect x="478.00" y="139.00" width="78.00" height="22.00" fill="#15171A"/><path d="M593 200 V100" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M593 150 A39.0 39.0 0 0 1 632 111 H648" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M674 200 V100" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M674 150 A39.0 39.0 0 0 1 752 150 V200" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M789 200 V100" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><rect x="778.00" y="60.00" width="22.00" height="22.00" fill="#15171A"/><rect x="815.00" y="100.00" width="80.00" height="22.00" fill="#15171A"/><rect x="815.00" y="178.00" width="80.00" height="22.00" fill="#15171A"/><polygon points="864,121 895,121 846,179 815,179" fill="#15171A"/><circle cx="960" cy="150" r="39.0" fill="none" stroke="#15171A" stroke-width="22"/><path d="M999 100 V200" fill="none" stroke="#FF5A1F" stroke-width="22" stroke-linecap="butt"/><rect x="988.00" y="60.00" width="22.00" height="22.00" fill="#FF5A1F"/></svg>
+</a>
+    <span class="mono">@moderniza.ia</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="rise d1" style="margin:0 0 clamp(18px,2.6vw,26px)"><span class="badge">Solo 50 plazas</span></p>
+        <h1 class="rise d2">Tu negocio con <span class="f">web propia</span></h1>
+        <p class="lede rise d3">Una página clara para que os encuentren en Google, con vuestro dominio incluido el primer año. <em>Sin cuotas.</em></p>
+        <div class="hero-meta rise d4">
+          <a class="cta" href="https://ig.me/m/moderniza.ia">Quiero la mía <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <span class="mono">Entrega en menos de una semana</span>
+        </div>
+      </div>
+      <div class="rise d5">
+        <p class="price">50&nbsp;€<small style="margin-left:0">pago único</small></p>
+        <p class="spec-note" style="font-style:normal">Se paga al entregar, por Bizum o transferencia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="num">01</span><h2>Qué incluye</h2></div>
+      <div class="reveal">
+        <ul class="incl">
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Una landing con todo lo importante<small>Una página con quiénes sois, servicios o carta, horario, ubicación y fotos.</small></span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Botón de llamar o de WhatsApp<small>Que el cliente os contacte con un toque, sin copiar números.</small></span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Pensada para el móvil<small>Que es donde os van a buscar.</small></span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Un año de dominio incluido<small>vuestronegocio.es o similar, registrado a vuestro nombre.</small></span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Un mes de cambios gratis<small>Desde el día de la entrega.</small></span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Publicada sin coste de alojamiento<small>En GitHub Pages, mientras ese servicio siga siendo gratuito.</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="num">02</span><h2>Cómo funciona</h2></div>
+      <div class="steps reveal">
+        <div class="step"><span class="big" aria-hidden="true">01</span><div><h3>Me escribís</h3><p>Me contáis qué negocio tenéis y os enseño una propuesta de cómo podría quedar vuestra web.</p></div></div>
+        <div class="step"><span class="big" aria-hidden="true">02</span><div><h3>Me pasáis textos y fotos</h3><p>Lo que queráis contar: servicios, precios, horario, fotos y el nombre de dominio que os guste.</p></div></div>
+        <div class="step"><span class="big" aria-hidden="true">03</span><div><h3>La entrego en menos de una semana</h3><p>Y entonces pagáis los 50 €, por Bizum o transferencia.</p></div></div>
+        <div class="step"><span class="big" aria-hidden="true">04</span><div><h3>Un mes de cambios</h3><p>Durante el primer mes os cambio lo que necesitéis, sin coste.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="num">03</span><h2>Así pueden quedar</h2></div>
+      <div class="reveal">
+        <div class="shots"><figure style="margin:0" class="shot"><img src="img/ejemplo-0.webp" alt="Maqueta de ejemplo: Barbería" loading="lazy" width="540" height="1080"><span class="mono">Barbería</span></figure><figure style="margin:0" class="shot"><img src="img/ejemplo-1.webp" alt="Maqueta de ejemplo: Taberna" loading="lazy" width="540" height="1080"><span class="mono">Taberna</span></figure><figure style="margin:0" class="shot"><img src="img/ejemplo-2.webp" alt="Maqueta de ejemplo: Clínica de fisioterapia" loading="lazy" width="540" height="1080"><span class="mono">Clínica de fisioterapia</span></figure><figure style="margin:0" class="shot"><img src="img/ejemplo-3.webp" alt="Maqueta de ejemplo: Veterinaria" loading="lazy" width="540" height="1080"><span class="mono">Veterinaria</span></figure></div>
+        <p class="spec-note" style="margin-top:18px">Maquetas de ejemplo con negocios inventados, vistas en el móvil.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="num">04</span><h2>¿Por qué tan barato?</h2></div>
+      <div class="about reveal">
+        <p>Soy estudiante de Ingeniería Informática y diseño webs para negocios.</p>
+        <p><strong>Estoy empezando y prefiero hacer portafolio con negocios reales.</strong> Por eso hay 50 plazas a este precio, y no más.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="num">05</span><h2>Preguntas</h2></div>
+      <div class="faq reveal">
+<details><summary>¿Hay cuotas o mantenimiento?</summary><p>No. Pagáis 50 € una sola vez.</p></details>
+<details><summary>¿Cuándo se paga?</summary><p>Al entregar la web, por Bizum o transferencia. No pagáis nada por adelantado.</p></details>
+<details><summary>¿Cuánto tarda?</summary><p>Menos de una semana desde que me pasáis los textos y las fotos.</p></details>
+<details><summary>¿De quién es el dominio?</summary><p>Vuestro. Se registra a vuestro nombre y con vuestro correo. El primer año va incluido; a partir del segundo, si queréis seguir con él, lo renováis vosotros directamente con el registrador.</p></details>
+<details><summary>¿Y si quiero cambiar algo después del primer mes?</summary><p>Me escribís y lo hablamos.</p></details>
+<details><summary>¿Dónde está la trampa?</summary><p>No la hay. Soy estudiante de Ingeniería Informática y estoy empezando: prefiero hacer portafolio con negocios reales. Por eso el precio, y por eso solo hay 50 plazas.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="num">06</span><h2>Contacto</h2></div>
+      <div class="reveal">
+        <a class="mailto" href="https://www.instagram.com/moderniza.ia/">Escríbeme por DM · @moderniza.ia</a>
+        <p class="note">Contadme qué negocio tenéis y os respondo normalmente el mismo día. También por <a href="https://wa.me/34636561315?text=Hola%2C%20quiero%20mi%20web%20por%2050%20%E2%82%AC">WhatsApp</a>.</p>
+        <p style="margin:26px 0 0"><a class="cta" href="https://ig.me/m/moderniza.ia">Quiero la mía <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">moderniza.ai · @moderniza.ia</span>
+    <span class="mono">Web por 50 € · 50 plazas</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(e){e.classList.add('in')});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
