@@ -203,6 +203,16 @@
   .shots span{display:block;margin-top:10px}
   .shots{grid-template-columns:1fr 1fr}@media(min-width:760px){.shots{grid-template-columns:repeat(4,1fr)}}
   .contact .mailto{font-size:clamp(20px,3vw,36px)}
+  .cases{display:grid;gap:clamp(14px,2vw,22px);grid-template-columns:1fr}
+  @media(min-width:760px){.cases{grid-template-columns:1fr 1fr}}
+  .case{display:block;text-decoration:none;color:inherit;background:var(--white);border:1px solid var(--rule);padding:10px;transition:transform .25s ease,border-color .25s ease}
+  .case:hover{transform:translate3d(0,-2px,0);border-color:var(--accent)}
+  .case img{display:block;width:100%;height:auto;border:1px solid var(--rule-soft)}
+  .case h3{margin:14px 4px 0;font-family:var(--sans);font-size:17.5px;font-weight:600;letter-spacing:-.01em}
+  .case p{margin:6px 4px 4px;font-size:15.5px;line-height:1.45;color:var(--ink-60)}
+  .case .mono{display:block;margin:10px 4px 4px;color:var(--accent)}
+  .proof{margin:18px 0 0;font-size:14.5px;color:var(--ink-60)}
+  .proof a{color:inherit}
   .back{text-decoration:none}
   .back:hover{color:var(--accent)}
 </style>
@@ -228,6 +238,7 @@
           <a class="cta" href="https://ig.me/m/moderniza.ia">Quiero la mía <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></a>
           <span class="mono">Entrega en menos de una semana</span>
         </div>
+        <p class="proof rise d5">Webs ya publicadas: <a href="#trabajos">Global Interiorismo</a> y <a href="#trabajos">Luque!</a></p>
       </div>
       <div class="rise d5">
         <p class="price">50&nbsp;€<small style="margin-left:0">pago único</small></p>
@@ -264,43 +275,58 @@
     </div>
   </section>
 
+  <section id="trabajos">
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="num">03</span><h2>Webs ya publicadas</h2></div>
+      <div class="reveal">
+        <p class="about" style="margin:0 0 22px;font-size:clamp(18px,.9vw + 15px,22px);line-height:1.5;max-width:56ch">Hago desde una landing sencilla como la de esta oferta hasta webs de diseño a medida, con panel para que las cambiéis vosotros. Dos clientes reales:</p>
+        <div class="cases">
+          <a class="case" href="https://global-interiorismos-web.vercel.app/" target="_blank" rel="noopener"><img src="img/global-hero.webp" alt="Portada de la web de Global Interiorismo y Proyectos" loading="lazy" width="1440" height="900"><h3>Global Interiorismo y Proyectos</h3><p>Empresa de construcción y reformas. Web de empresa con sus obras reales, presupuesto por teléfono, WhatsApp o formulario, y un editor para cambiar textos y fotos sin tocar código.</p><span class="mono">Ver la web ↗</span></a>
+          <a class="case" href="https://lidialuque.com/" target="_blank" rel="noopener"><img src="img/lidia-intro.webp" alt="Pantalla de entrada de la web de Lidia Luque" loading="lazy" width="1440" height="900"><h3>Luque! · Lidia Luque</h3><p>Directora de fotografía. Portfolio de diseño a medida con galería interactiva, visor de proyectos y un panel privado desde el que ella sube y ordena su trabajo.</p><span class="mono">lidialuque.com ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">03</span><h2>Así pueden quedar</h2></div>
+      <div class="sec-head reveal"><span class="num">04</span><h2>Y así puede quedar la vuestra</h2></div>
       <div class="reveal">
         <div class="shots"><figure style="margin:0" class="shot"><img src="img/ejemplo-0.webp" alt="Maqueta de ejemplo: Barbería" loading="lazy" width="540" height="1080"><span class="mono">Barbería</span></figure><figure style="margin:0" class="shot"><img src="img/ejemplo-1.webp" alt="Maqueta de ejemplo: Taberna" loading="lazy" width="540" height="1080"><span class="mono">Taberna</span></figure><figure style="margin:0" class="shot"><img src="img/ejemplo-2.webp" alt="Maqueta de ejemplo: Clínica de fisioterapia" loading="lazy" width="540" height="1080"><span class="mono">Clínica de fisioterapia</span></figure><figure style="margin:0" class="shot"><img src="img/ejemplo-3.webp" alt="Maqueta de ejemplo: Veterinaria" loading="lazy" width="540" height="1080"><span class="mono">Veterinaria</span></figure></div>
-        <p class="spec-note" style="margin-top:18px">Maquetas de ejemplo con negocios inventados, vistas en el móvil.</p>
+        <p class="spec-note" style="margin-top:18px">Propuestas de landing para tipos de negocio habituales, vistas en el móvil. A cada negocio que me escribe le preparo la suya antes de que decida nada.</p>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">04</span><h2>¿Por qué tan barato?</h2></div>
+      <div class="sec-head reveal"><span class="num">05</span><h2>¿Por qué tan barato?</h2></div>
       <div class="about reveal">
-        <p>Soy estudiante de Ingeniería Informática y diseño webs para negocios.</p>
-        <p><strong>Prefiero hacer portafolio con negocios reales.</strong> Por eso hay 50 plazas a este precio, y no más.</p>
+        <p>Soy Ángel Rubio, estudiante de Ingeniería Informática, y diseño webs para negocios.</p>
+        <p>Los 50 € son para una landing de una página. <strong>Quiero sumar más negocios reales a los que ya tengo publicados.</strong> Por eso hay 50 plazas a este precio, y no más.</p>
+        <p>Si necesitáis algo más completo, como las webs de Global o de Luque!, os lo presupuesto aparte.</p>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">05</span><h2>Preguntas</h2></div>
+      <div class="sec-head reveal"><span class="num">06</span><h2>Preguntas</h2></div>
       <div class="faq reveal">
 <details><summary>¿Hay cuotas o mantenimiento?</summary><p>No. Pagáis 50 € una sola vez.</p></details>
 <details><summary>¿Cuándo se paga?</summary><p>Al entregar la web, por Bizum o transferencia. No pagáis nada por adelantado.</p></details>
 <details><summary>¿Cuánto tarda?</summary><p>Menos de una semana desde que me pasáis los textos y las fotos.</p></details>
 <details><summary>¿De quién es el dominio?</summary><p>Vuestro. Se registra a vuestro nombre y con vuestro correo. El primer año va incluido; a partir del segundo, si queréis seguir con él, lo renováis vosotros directamente con el registrador.</p></details>
 <details><summary>¿Y si quiero cambiar algo después del primer mes?</summary><p>Me escribís y lo hablamos.</p></details>
-<details><summary>¿Dónde está la trampa?</summary><p>No la hay. Soy estudiante de Ingeniería Informática y prefiero hacer portafolio con negocios reales. Por eso el precio, y por eso solo hay 50 plazas.</p></details>
+<details><summary>¿Cómo sé que vais a cumplir?</summary><p>No pagáis nada hasta que la web está publicada. Y podéis ver antes trabajo real: <a href="https://global-interiorismos-web.vercel.app/" target="_blank" rel="noopener">la web de Global Interiorismo</a> y <a href="https://lidialuque.com/" target="_blank" rel="noopener">lidialuque.com</a>.</p></details>
+<details><summary>¿Hacéis webs más completas?</summary><p>Sí. Desde webs de empresa con varias secciones y editor propio hasta portfolios de diseño a medida. Se presupuestan según lo que necesitéis.</p></details>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contacto">
     <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">06</span><h2>Contacto</h2></div>
+      <div class="sec-head reveal"><span class="num">07</span><h2>Contacto</h2></div>
       <div class="reveal">
         <a class="mailto" href="https://www.instagram.com/moderniza.ia/">Escríbeme por DM · @moderniza.ia</a>
         <p class="note">Contadme qué negocio tenéis y os respondo normalmente el mismo día. También por <a href="https://wa.me/34636561315?text=Hola%2C%20quiero%20mi%20web%20por%2050%20%E2%82%AC">WhatsApp</a>.</p>
