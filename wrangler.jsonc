@@ -1,0 +1,9 @@
+{
+  // Web de la oferta moderniza (moderniza.es), servida como Worker con assets estáticos en Cloudflare.
+  "name": "moderniza-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash"
+  }
+}
