@@ -101,7 +101,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 <header class="top"><div class="w">
   <a class="mark" href="https://moderniza.es"><i></i>moderniza</a>
-  <a class="btn sm" href="#apuntarme">Quiero apuntarme</a>
+  <a class="btn sm pay" href="#apuntarme">Quiero apuntarme</a>
 </div></header>
 
 <div class="hero"><div class="w hg">
@@ -109,8 +109,9 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <h1>Claude para tu negocio</h1>
     <p class="lede">Aprende a usar Claude para contestar correos, ordenar tus facturas y publicar tu propia web. En español, sin palabras raras y a tu ritmo.</p>
     <div class="cta-row">
-      <a class="btn wa" href="#">Escríbenos por WhatsApp</a>
-      <span class="price"><b>50 €</b> · primer grupo</span>
+      <a class="btn pay" href="#apuntarme">Apúntate</a>
+      <a class="btn ghost wa" href="#">Pregúntame por WhatsApp</a>
+      <span class="price"><b>50 €</b> · primer grupo, 20 plazas</span>
     </div>
     <div class="facts">
       <span><b>19 vídeos</b> cortos</span>
@@ -198,7 +199,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="offer" id="apuntarme"><div class="w">
   <div>
     <h2>Primer grupo: abre el 11 de enero</h2>
-    <p class="mut">Las llamadas semanales son en grupo y las dudas las contesto yo, así que las plazas son pocas. El precio de 50 € es solo para este primer grupo.</p>
+    <p class="mut">Las llamadas semanales son en grupo y las dudas las contesto yo, así que solo hay 20 plazas. El precio de 50 € es solo para este primer grupo.</p>
   </div>
   <div class="ticket">
     <div class="big">50 €</div>
@@ -208,8 +209,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <li>Dudas por WhatsApp, respuesta en menos de 24 h</li>
       <li>Kit de prácticas y guía en PDF</li>
     </ul>
-    <a class="btn wa" href="#">Quiero apuntarme</a>
-    <p class="tiny">Te escribo por WhatsApp con el enlace de pago y los pasos.</p>
+    <a class="btn pay" href="https://buy.stripe.com/eVq7sEcaX6dM4o55hR57W00">Quiero apuntarme</a>
+    <p class="tiny">Pago seguro con tarjeta a través de Stripe. Recibes la factura por correo.</p>
   </div>
 </div></section>
 
@@ -241,7 +242,7 @@ const faq=[
  ['¿Cuánto tiempo necesito?','Unas 2 h 35 min de vídeo, más lo que tardes en practicar con tu negocio. Puedes ir a un módulo por semana, al ritmo de las llamadas.'],
  ['¿Y si no puedo ir a una llamada?','No pasa nada. Me mandas la duda por WhatsApp y te respondo en menos de 24 horas.'],
  ['¿Es seguro meter datos de mi negocio?','En el curso verás un semáforo con lo que nunca debes meter: DNI, cuentas bancarias, datos de salud o de clientes con nombre.'],
- ['¿Cómo pago?','Pulsa «Quiero apuntarme» y te escribo por WhatsApp con el enlace de pago y los pasos para empezar.']
+ ['¿Cómo pago?','Pulsa «Quiero apuntarme» y paga con tarjeta en la página segura de Stripe. Te llega la factura por correo y yo te escribo con los pasos para empezar. Si prefieres otra forma de pago, pregúntame por WhatsApp.']
 ];
 document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary><h3>${f[0]}</h3></summary><p>${f[1]}</p></details>`).join('');
 }
