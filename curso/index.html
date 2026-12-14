@@ -114,7 +114,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <span class="price"><b>50 €</b> IVA incluido · primer grupo, 20 plazas</span>
     </div>
     <div class="facts">
-      <span><b>19 vídeos</b> cortos</span>
+      <span><b>25 vídeos</b> cortos</span>
       <span><b>4 llamadas</b> en grupo</span>
       <span>Dudas por WhatsApp, <b>respuesta en menos de 24 h</b></span>
     </div>
@@ -165,9 +165,9 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section><div class="w">
   <h2>El temario</h2>
-  <p class="mut">Vídeos de 3 a 12 minutos. En cada uno ves cómo se hace con un ejemplo y después lo haces tú con lo tuyo. Temario provisional: lo estoy cerrando.</p>
+  <p class="mut">Vídeos de 3 a 12 minutos. Primero aprendes a hablar con la IA, después la pones a trabajar para tu negocio, creas tu web y aprendes a hacer crecer tu sistema.</p>
   <div id="mods"></div>
-  <p class="total">Unas 2 h 35 min de vídeo en total. Incluye el kit de prácticas de Bar Paco y una guía en PDF con plantillas para copiar y pegar.</p>
+  <p class="total">Unas 2 h 40 min de vídeo en total. Incluye el kit de prácticas de Bar Paco y una guía en PDF con plantillas para copiar y pegar.</p>
 </div></section>
 
 <section class="alt"><div class="w">
@@ -207,7 +207,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="big">50 €</div>
     <p class="tiny">IVA incluido. Sin cuotas ni pagos extra.</p>
     <ul class="ok">
-      <li>19 vídeos y acceso desde el 11 ene 2027</li>
+      <li>25 vídeos y acceso desde el 11 ene 2027</li>
       <li>4 llamadas en grupo (13 ene - 3 feb 2027)</li>
       <li>Dudas por WhatsApp, respuesta en menos de 24 h</li>
       <li>Kit de prácticas y guía en PDF</li>
@@ -232,17 +232,17 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 const WA='https://wa.me/34636561315?text='+encodeURIComponent('Hola, quiero apuntarme al curso de Claude para mi negocio');
 for(const a of document.querySelectorAll('a.wa')){a.href=WA;a.target='_blank';a.rel='noopener'}
 const mods=[
- ['Empieza aquí','12 min',[['0.1','Bienvenida: qué vas a conseguir','3 min'],['0.2','Crea tu cuenta gratis de Claude','5 min'],['0.3','El semáforo: qué no meter nunca','4 min']]],
- ['Correos y reseñas','45 min',[['1.1','Qué es Claude y en qué se equivoca','6 min'],['1.2','Tour por la pantalla','5 min'],['1.3','Contestar una queja por correo','10 min'],['1.4','Responder reseñas de Google','8 min'],['1.5','La ficha de tu negocio','10 min'],['1.6','Claude lee tu Gmail y prepara borradores','6 min']]],
- ['Los números del negocio','51 min',[['2.1','De facturas sueltas a una tabla para el gestor','12 min'],['2.2','Cómo pillar a Claude equivocándose','6 min'],['2.3','Pregúntale a tus ventas','10 min'],['2.4','Un presupuesto a partir de notas sueltas','10 min'],['2.5','Tu calculadora de presupuestos','8 min'],['2.6','Facturas: lo que sí y lo que no','5 min']]],
- ['Tu web publicada','40 min',[['3.1','Qué debe tener la web de un negocio pequeño','5 min'],['3.2','Claude crea la web de Bar Paco','12 min'],['3.3','Publícala gratis en 2 minutos','10 min'],['3.4','Y ahora tú: tu web','8 min'],['3.5','Siguientes pasos: dominio y Google','5 min']]],
- ['Cierre','5 min',[['4.1','Tu plan semanal con Claude','5 min']]]
+ ['Empieza aquí','13 min',[['0.1','Bienvenida: la verdad sobre la IA','4 min'],['0.2','Crea tu cuenta gratis de Claude','5 min'],['0.3','Qué es una IA, explicado en cristiano','4 min']]],
+ ['Cómo hablar con una IA','35 min',[['1.1','Los «prompts» no son ninguna llave maestra','6 min'],['1.2','Tu hijo el informático','6 min'],['1.3','Tu contexto personal','8 min'],['1.4','El semáforo: tú decides qué le das','5 min'],['1.5','No te calientes la cabeza: escribe y corrige','6 min'],['1.6','Háblale con la voz, también desde el móvil','4 min']]],
+ ['La IA trabajando para tu negocio','61 min',[['2.1','El contexto de tu negocio','8 min'],['2.2','Enséñale ejemplos y referencias','5 min'],['2.3','Correos y reseñas con tu tono','8 min'],['2.4','Papeleo: contratos, documentos y permisos','8 min'],['2.5','Facturas y números a una tabla','8 min'],['2.6','Que busque por ti en internet','5 min'],['2.7','Conecta tu correo para que aprenda de ti','8 min'],['2.8','Organiza tu semana con tu calendario','6 min'],['2.9','Tu sistema básico, montado','5 min']]],
+ ['Tu web desde cero','35 min',[['3.1','Qué necesita tu web','5 min'],['3.2','Claude te hace la web a tu gusto','12 min'],['3.3','Publícala a tu nombre, sin intermediarios','12 min'],['3.4','Haz cambios tú solo','6 min']]],
+ ['Escala tu sistema','18 min',[['4.1','Hasta dónde se puede llegar: dos sistemas de verdad','8 min'],['4.2','Más conectores, skills y planes','6 min'],['4.3','Tu plan y el siguiente nivel','4 min']]]
 ];
 document.getElementById('mods').innerHTML=mods.map((m,i)=>`<details${i===0?' open':''}><summary><h3>Módulo ${i} · ${m[0]}</h3><span class="t">${m[2].length} vídeo${m[2].length>1?'s':''} · ${m[1]}</span></summary><ol class="vids">${m[2].map(v=>`<li><b>${v[0]}</b><span>${v[1]}</span><span class="d">${v[2]}</span></li>`).join('')}</ol></details>`).join('');
 const faq=[
  ['¿Tengo que pagar Claude?','No. Lo básico, web incluida, lo haces con la cuenta gratuita. Si quieres llevar tu sistema más lejos, hay planes de pago de Claude: te explico qué te da cada uno y tú decides si te compensa. Yo no me llevo nada por ello.'],
  ['Casi no uso el ordenador. ¿Podré seguirlo?','Sí, está pensado para eso. Empezamos creando la cuenta, y cada vídeo va despacio. Si te atascas, me mandas una captura por WhatsApp.'],
- ['¿Cuánto tiempo necesito?','Unas 2 h 35 min de vídeo, más lo que tardes en practicar con tu negocio. Puedes ir a un módulo por semana, al ritmo de las llamadas.'],
+ ['¿Cuánto tiempo necesito?','Unas 2 h 40 min de vídeo, más lo que tardes en practicar con tu negocio. Puedes ir a un módulo por semana, al ritmo de las llamadas.'],
  ['¿Y si no puedo ir a una llamada?','No pasa nada. Me mandas la duda por WhatsApp y te respondo en menos de 24 horas.'],
  ['¿Es seguro meter datos de mi negocio?','En el curso verás un semáforo con lo que nunca debes meter: DNI, cuentas bancarias, datos de salud o de clientes con nombre.'],
  ['¿Cómo pago?','Pulsa «Quiero apuntarme» y paga con tarjeta en la página segura de Stripe. Te llega la factura por correo y yo te escribo con los pasos para empezar. Si prefieres otra forma de pago, pregúntame por WhatsApp.']
