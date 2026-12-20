@@ -1,6 +1,6 @@
 {
   // Web de la oferta moderniza (moderniza.es), servida como Worker con assets estáticos en Cloudflare.
-  // worker.js solo corre en la portada y en /t: apunta visitas y clics de WhatsApp en D1 (sin cookies).
+  // worker.js corre delante de los assets: apunta visitas a páginas HTML y clics de WhatsApp en D1 (sin cookies).
   "name": "moderniza-web",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
