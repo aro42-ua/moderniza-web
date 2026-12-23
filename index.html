@@ -1,386 +1,243 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-plazas-libres="48">
 <head>
-<script>if(/github\.io$/.test(location.hostname)){location.replace("https://moderniza.es"+location.pathname.replace(/^\/moderniza-web/,"")+location.search+location.hash);}</script>
+<script>if(/github\.io$/.test(location.hostname)){location.replace("https://moderniza.es"+location.pathname.replace(/^\/moderniza-web/,"")+location.search+location.hash);}document.documentElement.classList.add("js");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu web por 50 € — moderniza.ai</title>
-<meta name="description" content="Una web para tu negocio por 50 €: landing adaptada al móvil, un año de dominio incluido y un mes de cambios gratis. Entrega en menos de una semana. Solo 50 plazas.">
+<title>moderniza: webs de diseño y webs por 50 €</title>
+<meta name="description" content="Webs de diseño hechas a medida para tu negocio, con presupuesto personalizado, y landings por 50 € con un año de dominio incluido. Primero la ves y, si te gusta, te la quedas.">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://moderniza.es/">
 <meta name="theme-color" content="#F3F1EC">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tu web por 50 € — moderniza.ai">
-<meta property="og:description" content="Landing para tu negocio con un año de dominio y un mes de cambios incluidos. Solo 50 plazas.">
+<meta property="og:url" content="https://moderniza.es/">
+<meta property="og:title" content="moderniza: webs de diseño y webs por 50 €">
+<meta property="og:description" content="Desde una página sencilla por 50 € hasta una web de diseño hecha solo para ti.">
+<meta property="og:image" content="https://moderniza.es/img/compartir.jpg">
 <meta property="og:locale" content="es_ES">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315171A'/%3E%3Crect x='19' y='6' width='7' height='20' fill='%23FF5A1F'/%3E%3C/svg%3E">
-<style>
-  :root{
-    --paper:#F3F1EC;
-    --paper-2:#E7E3DA;
-    --white:#FFFFFF;
-    --ink:#15171A;
-    --ink-60:rgba(20,18,16,.62);
-    --ink-40:rgba(20,18,16,.40);
-    --rule:rgba(20,18,16,.16);
-    --rule-soft:rgba(20,18,16,.08);
-    --accent:#FF5A1F;
-    --serif:Rockwell,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Bitstream Charter",Charter,"Times New Roman",serif;
-    --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;
-    --sans:Bahnschrift,"Avenir Next","Segoe UI","Helvetica Neue",Helvetica,"DejaVu Sans",sans-serif;
-    --gut:clamp(20px,5vw,72px);
-  }
-  *{box-sizing:border-box}
-  html,body{max-width:100%;overflow-x:hidden}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--serif);
-    font-size:clamp(17px,1.05vw + 14px,20px);
-    line-height:1.55;
-    letter-spacing:.005em;
-    -webkit-font-smoothing:antialiased;
-  }
-  /* textura de papel + retícula de fondo */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:
-      linear-gradient(to right,var(--rule-soft) 1px,transparent 1px);
-    background-size:calc(100% / 6) 100%;
-    opacity:.75;
-  }
-  body::after{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-    background-image:radial-gradient(rgba(20,18,16,.16) .5px,transparent .5px);
-    background-size:3px 3px;
-    mix-blend-mode:multiply;
-  }
-  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 var(--gut)}
-  a{color:inherit}
-  ::selection{background:var(--accent);color:#fff}
-
-  .mono{
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--ink-40);
-  }
-
-  /* ---------- topbar ---------- */
-  .top{border-bottom:1px solid var(--rule)}
-  .top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:18px;padding-bottom:16px;flex-wrap:wrap}
-  .brandmark{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-  .chip{width:13px;height:13px;background:var(--white);border:1px solid var(--ink);display:inline-block}
-
-  /* ---------- hero ---------- */
-  .hero{padding:clamp(46px,9vw,104px) 0 clamp(40px,6vw,72px);border-bottom:1px solid var(--rule)}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
-  h1{
-    margin:0;
-    font-family:var(--sans);
-    font-weight:600;
-    font-size:clamp(34px,7.4vw,64px);
-    line-height:.98;
-    letter-spacing:-.04em;
-    overflow-wrap:break-word;
-  }
-  h1 .f{color:var(--ink);position:relative}
-  h1 .f::after{
-    content:"";position:absolute;left:0;right:0;bottom:.08em;height:.06em;background:var(--accent);
-    transform:scaleX(0);transform-origin:left;animation:rule .9s .5s cubic-bezier(.16,1,.3,1) forwards;
-  }
-  @keyframes rule{to{transform:scaleX(1)}}
-  .lede{margin:clamp(20px,2.6vw,28px) 0 0;max-width:34ch;font-size:clamp(19px,1.2vw + 15px,25px);line-height:1.42}
-  .lede em{font-style:italic}
-  .hero-meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-
-  .cta{
-    display:inline-flex;align-items:center;gap:12px;
-    font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
-    background:var(--ink);color:var(--paper);text-decoration:none;
-    padding:15px 22px;border:1px solid var(--ink);
-    transition:background .25s ease,color .25s ease,transform .25s ease;
-  }
-  .cta:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translate3d(0,-2px,0)}
-  .cta svg{display:block}
-
-  /* specimen card */
-  .specimen{
-    background:var(--white);
-    border:1px solid var(--rule);
-    padding:clamp(18px,2.4vw,26px);
-    box-shadow:
-      0 1px 0 rgba(20,18,16,.06),
-      clamp(10px,2vw,22px) clamp(10px,2vw,22px) 0 var(--paper-2),
-      calc(clamp(10px,2vw,22px) + 1px) calc(clamp(10px,2vw,22px) + 1px) 0 var(--rule);
-  }
-  .specimen .swatch{aspect-ratio:4/3;width:100%;background:#fff;border:1px solid var(--rule);position:relative;overflow:hidden}
-  .specimen .swatch svg{position:absolute;inset:0;width:100%;height:100%}
-  .spec-rows{margin-top:16px;border-top:1px solid var(--rule)}
-  .spec-rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--rule-soft);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60)}
-  .spec-rows div b{color:var(--ink);font-weight:500}
-  .spec-note{margin:14px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink-60);font-style:italic}
-
-  /* ---------- secciones ---------- */
-  section{border-bottom:1px solid var(--rule);padding:clamp(46px,7vw,92px) 0}
-  .sec-grid{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
-  .sec-head{position:sticky;top:26px;align-self:start}
-  .sec-head h2{margin:8px 0 0;font-family:var(--sans);font-weight:600;font-size:clamp(23px,1.6vw + 16px,32px);letter-spacing:-.02em;line-height:1.1}
-  .num{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--accent)}
-
-  .items{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
-  .item{background:var(--paper);padding:clamp(20px,2.6vw,30px);transition:background .3s ease}
-  .item:hover{background:var(--white)}
-  .item h3{margin:0;font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
-  .item h3 .ico{flex:0 0 auto;color:var(--accent)}
-  .item p{margin:10px 0 0;font-size:16.5px;line-height:1.5;color:var(--ink-60);max-width:52ch}
-  @media(min-width:760px){.items{grid-template-columns:1fr 1fr}}
-
-  .steps{counter-reset:s;display:grid;gap:0}
-  .step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,30px);padding:clamp(20px,2.6vw,28px) 0;border-top:1px solid var(--rule)}
-  .step:first-child{border-top:0;padding-top:0}
-  .step .big{font-family:var(--sans);font-weight:600;font-size:clamp(30px,3.4vw,46px);line-height:.9;letter-spacing:-.03em;color:var(--ink);opacity:.18}
-  .step h3{margin:0;font-family:var(--sans);font-size:17.5px;font-weight:600;letter-spacing:-.01em}
-  .step p{margin:9px 0 0;font-size:17px;line-height:1.5;color:var(--ink-60);max-width:56ch}
-
-  .about p{margin:0 0 18px;font-size:clamp(18px,.9vw + 15px,22px);line-height:1.5;max-width:56ch}
-  .about p:last-child{margin-bottom:0}
-  .about strong{font-weight:400;background:linear-gradient(transparent 62%,rgba(255,90,31,.22) 62%)}
-
-  /* ---------- contacto ---------- */
-  .contact{border-bottom:0;padding-bottom:clamp(54px,8vw,110px)}
-  .mailto{
-    display:inline-block;text-decoration:none;
-    font-family:var(--sans);font-weight:600;letter-spacing:-.025em;
-    font-size:clamp(23px,4.3vw,54px);line-height:1.08;
-    overflow-wrap:break-word;word-break:break-word;max-width:100%;
-    background-image:linear-gradient(var(--accent),var(--accent));
-    background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;
-    transition:background-size .4s cubic-bezier(.16,1,.3,1),color .3s ease;
-  }
-  .mailto:hover{color:var(--accent);background-size:100% 2px}
-  .contact .note{margin:22px 0 0;color:var(--ink-60);max-width:44ch;font-size:17px}
-
-  footer{border-top:1px solid var(--rule);background:var(--white)}
-  footer .wrap{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
-
-  /* ---------- motion ---------- */
-  .rise{opacity:0;transform:translate3d(0,14px,0);animation:rise .8s cubic-bezier(.16,1,.3,1) forwards}
-  @keyframes rise{to{opacity:1;transform:none}}
-  .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}.d4{animation-delay:.32s}.d5{animation-delay:.41s}
-  .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){
-    .rise,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
-    h1 .f::after{animation:none;transform:scaleX(1)}
-  }
-
-  @media(max-width:860px){
-    .hero-grid{grid-template-columns:1fr;gap:34px;align-items:start}
-    .sec-grid{grid-template-columns:1fr;gap:20px}
-    .sec-head{position:static}
-    body::before{background-size:calc(100% / 3) 100%}
-  }
-
-  .price{font-family:var(--sans);font-weight:600;letter-spacing:-.04em;font-size:clamp(64px,13vw,128px);line-height:.9;margin:0}
-  .price small{display:block;margin-top:.35em;font-size:.26em;white-space:nowrap;letter-spacing:-.01em;color:var(--ink-60);font-weight:500;margin-left:.2em}
-  .badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--accent);color:#fff;padding:6px 10px}
-  .incl{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-  .incl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,.6vw + 15px,20px);line-height:1.45}
-  .incl li svg{margin-top:5px;color:var(--accent)}
-  .incl li span small{display:block;color:var(--ink-60);font-size:.85em;margin-top:2px}
-  .faq details{border-top:1px solid var(--rule);padding:16px 0}
-  .faq details:last-child{border-bottom:1px solid var(--rule)}
-  .faq summary{cursor:pointer;font-family:var(--sans);font-weight:600;font-size:17.5px;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:16px}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";font-family:var(--mono);color:var(--accent);flex:0 0 auto}
-  .faq details[open] summary::after{content:"\2212"}
-  .faq p{margin:10px 0 0;color:var(--ink-60);font-size:17px;line-height:1.5;max-width:60ch}
-  .shots{display:grid;gap:clamp(14px,2vw,22px);grid-template-columns:1fr}
-  .shots .shot{display:block;background:var(--white);border:1px solid var(--rule);padding:10px}
-  .shots img{display:block;width:100%;height:auto;border:1px solid var(--rule-soft)}
-  .shots span{display:block;margin-top:10px}
-  .shots{grid-template-columns:1fr 1fr}@media(min-width:760px){.shots{grid-template-columns:repeat(4,1fr)}}
-  .contact .mailto{font-size:clamp(20px,3vw,36px)}
-  .cases{display:grid;gap:clamp(14px,2vw,22px);grid-template-columns:1fr}
-  @media(min-width:760px){.cases{grid-template-columns:1fr 1fr}}
-  .case{display:block;text-decoration:none;color:inherit;background:var(--white);border:1px solid var(--rule);padding:10px;transition:transform .25s ease,border-color .25s ease}
-  .case:hover{transform:translate3d(0,-2px,0);border-color:var(--accent)}
-  .case img{display:block;width:100%;height:auto;border:1px solid var(--rule-soft)}
-  .case h3{margin:14px 4px 0;font-family:var(--sans);font-size:17.5px;font-weight:600;letter-spacing:-.01em}
-  .case p{margin:6px 4px 4px;font-size:15.5px;line-height:1.45;color:var(--ink-60)}
-  .case .mono{display:block;margin:10px 4px 4px;color:var(--accent)}
-  .proof{margin:18px 0 0;font-size:14.5px;color:var(--ink-60)}
-  .proof a{color:inherit}
-  .back{text-decoration:none}
-  .back:hover{color:var(--accent)}
-</style>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315171A'/%3E%3Crect x='12.5' y='12' width='7' height='14' fill='%23FF5A1F'/%3E%3Crect x='12.5' y='4' width='7' height='6' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+<a class="saltar" href="#trabajos">Ir al contenido</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brandmark back" href="https://www.instagram.com/moderniza.ia/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 280" width="150" height="39" aria-label="moderniza.ai" role="img"><path d="M91 200 V100" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M91 141.0 A30 30 0 0 1 151 141.0 V200" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M151 141.0 A30 30 0 0 1 211 141.0 V200" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><circle cx="287" cy="150" r="39.0" fill="none" stroke="#15171A" stroke-width="22"/><circle cx="402" cy="150" r="39.0" fill="none" stroke="#15171A" stroke-width="22"/><path d="M441 55 V200" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M556 150 A39.0 39.0 0 1 0 547.73 174.01" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><rect x="478.00" y="139.00" width="78.00" height="22.00" fill="#15171A"/><path d="M593 200 V100" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M593 150 A39.0 39.0 0 0 1 632 111 H648" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M674 200 V100" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M674 150 A39.0 39.0 0 0 1 752 150 V200" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><path d="M789 200 V100" fill="none" stroke="#15171A" stroke-width="22" stroke-linecap="butt"/><rect x="778.00" y="60.00" width="22.00" height="22.00" fill="#15171A"/><rect x="815.00" y="100.00" width="80.00" height="22.00" fill="#15171A"/><rect x="815.00" y="178.00" width="80.00" height="22.00" fill="#15171A"/><polygon points="864,121 895,121 846,179 815,179" fill="#15171A"/><circle cx="960" cy="150" r="39.0" fill="none" stroke="#15171A" stroke-width="22"/><path d="M999 100 V200" fill="none" stroke="#FF5A1F" stroke-width="22" stroke-linecap="butt"/><rect x="988.00" y="60.00" width="22.00" height="22.00" fill="#FF5A1F"/></svg>
-</a>
-    <span class="mono">@moderniza.ia</span>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="80 44 930 156">
+    <g fill="none" stroke="currentColor" stroke-width="22"><path d="M91 200V100"/><path d="M91 141a30 30 0 0 1 60 0v59"/><path d="M151 141a30 30 0 0 1 60 0v59"/><circle cx="287" cy="150" r="39"/><circle cx="402" cy="150" r="39"/><path d="M441 55v145"/><path d="M556 150a39 39 0 1 0-8.27 24.01"/><path d="M593 200V100"/><path d="M593 150a39 39 0 0 1 39-39h16"/><path d="M674 200V100"/><path d="M674 150a39 39 0 0 1 78 0v50"/><path d="M789 200V100"/><circle cx="960" cy="150" r="39"/></g>
+    <g fill="currentColor"><path d="M478 139h78v22h-78zM778 60h22v22h-22zM815 100h80v22h-80zM815 178h80v22h-80z"/><path d="M864 121h31l-49 58h-31z"/></g>
+    <path class="logo-i" d="M988 100h22v100h-22zM988 60h22v22h-22z"/>
+  </symbol>
+  <symbol id="flecha" viewBox="0 0 20 12"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="sale" viewBox="0 0 14 14"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<header class="barra" id="barra">
+  <a class="logo" href="#inicio" aria-label="moderniza, ir al inicio"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav aria-label="Principal">
+    <a href="#trabajos">Trabajos</a>
+    <a href="#diseno">Webs de diseño</a>
+    <a href="#cincuenta">Webs por 50 €</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton chico js-wa" data-asunto="general" href="https://wa.me/34636561315?text=Hola%2C%20quiero%20una%20web%20para%20mi%20negocio.%20Te%20he%20visto%20en%20la%20web." target="_blank" rel="noopener">Escríbeme</a>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="rise d1" style="margin:0 0 clamp(18px,2.6vw,26px)"><span class="badge" data-plazas-libres="48">Quedan 48 de 50 plazas</span></p>
-        <h1 class="rise d2">Tu negocio con <span class="f">web propia</span></h1>
-        <p class="lede rise d3">Una página clara para que os encuentren en Google, con vuestro dominio incluido el primer año. <em>Sin cuotas.</em></p>
-        <div class="hero-meta rise d4">
-          <a class="cta js-wa" href="https://wa.me/34636561315?text=Hola%2C%20quiero%20mi%20web%20por%2050%20%E2%82%AC.%20Os%20he%20visto%20en%20la%20web." target="_blank" rel="noopener">Quiero la mía <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></a>
-          <span class="mono">Por WhatsApp · entrega en menos de una semana</span>
+<!-- ───────── Portada: la «i» del logo barre la pantalla y la rediseña ───────── -->
+<section class="portada" id="inicio" aria-label="Presentación">
+  <div class="escena" id="escena">
+    <div class="mundo m-papel" data-mundo="papel">
+      <div class="m-txt">
+        <h1><span>Tu web puede</span> <span>ser así.</span></h1>
+        <p>Diseño y programo webs para negocios. Desde una página sencilla por 50 € hasta una web de diseño hecha solo para ti.</p>
+      </div>
+    </div>
+    <div class="mundo m-mesa" data-mundo="mesa" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada-mesa-v.webp"><img src="img/portada-mesa.webp" alt="" width="2000" height="1250" decoding="async"></picture>
+      <div class="m-txt"><p>Una casa de comidas, por ejemplo.</p><b>O así.</b></div>
+    </div>
+    <div class="mundo m-casa" data-mundo="casa" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada-casa-v.webp"><img src="img/portada-casa.webp" alt="" width="2000" height="1250" decoding="async"></picture>
+      <div class="m-txt"><p>Un estudio de arquitectura, por ejemplo.</p><b>O así.</b></div>
+    </div>
+    <div class="mundo m-globo" data-mundo="globo" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada-globo-v.webp"><img src="img/portada-globo.webp" alt="" width="2000" height="1250" decoding="async"></picture>
+      <div class="m-txt"><p>Una heladería, por ejemplo.</p></div>
+    </div>
+    <div class="i-barra" id="ibarra" role="slider" tabindex="0" aria-label="Arrastra para rediseñar la portada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Diseño de moderniza">
+      <span class="i-sombra"></span><span class="i-canto"></span><span class="i-cara"></span>
+      <span class="i-punto"><span class="i-canto"></span><span class="i-cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></span>
+    </div>
+    <button class="pausa" id="pausa" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p1" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="p2" d="M4 2l10 6-10 6z"/></svg><span>Pausar</span></button>
+  </div>
+  <div class="puertas">
+    <a class="puerta p-dis" href="#diseno"><span><strong>Web de diseño</strong><small>Única y a medida. Lo hablamos y te paso un presupuesto.</small></span><svg aria-hidden="true"><use href="#flecha"/></svg></a>
+    <a class="puerta p-cin" href="#cincuenta"><span><strong>Web por 50 €</strong><small>Pago único. Quedan <span data-libres>48</span> de 50 plazas.</small></span><svg aria-hidden="true"><use href="#flecha"/></svg></a>
+  </div>
+</section>
+
+<!-- ───────── Trabajos ───────── -->
+<section class="trabajos" id="trabajos" aria-label="Trabajos publicados">
+  <article class="caso c-luque" data-caso>
+    <div class="caso-fijo">
+      <div class="caso-txt">
+        <h2>Lidia Luque dirige la fotografía. Su web tenía que parecerse a ella.</h2>
+        <p>Portfolio diseñado desde cero, con una galería interactiva, un visor de proyectos y un panel privado desde el que ella sube y ordena su trabajo.</p>
+        <a class="enlace" href="https://lidialuque.com/" target="_blank" rel="noopener">Entrar en lidialuque.com <svg aria-hidden="true"><use href="#sale"/></svg></a>
+        <button class="para" id="para-luque" type="button" hidden>Parar la galería</button>
+      </div>
+      <a class="marco" href="https://lidialuque.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <video poster="img/luque-galeria.webp" src="img/luque-galeria.mp4" width="1080" height="1000" muted loop playsinline preload="none"></video>
+      </a>
+    </div>
+  </article>
+  <article class="caso c-global" data-caso>
+    <div class="caso-fijo">
+      <div class="caso-txt">
+        <h2>Global construye y reforma. En su web se ven las obras.</h2>
+        <p>Web de empresa con sus trabajos reales, presupuesto por teléfono, WhatsApp o formulario, y un editor para cambiar textos y fotos sin tocar código.</p>
+        <a class="enlace" href="https://global-interiorismos-web.vercel.app/" target="_blank" rel="noopener">Ver la web de Global <svg aria-hidden="true"><use href="#sale"/></svg></a>
+      </div>
+      <a class="marco largo" href="https://global-interiorismos-web.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="img/global-pagina.webp" alt="" width="1120" height="7763" loading="lazy" decoding="async">
+      </a>
+    </div>
+  </article>
+</section>
+
+<!-- ───────── Webs de diseño ───────── -->
+<section class="diseno" id="diseno">
+  <div class="ancho">
+    <div class="cabeza">
+      <h2 data-sube>Una web de diseño empieza con la página en blanco</h2>
+      <p>No sale de una plantilla: la dibujo y la programo para tu negocio. Por eso no lleva un precio fijo. Cada caso pide un trabajo distinto, así que me cuentas qué necesitas y te paso un presupuesto antes de empezar.</p>
+    </div>
+    <div class="taller">
+      <form class="pide" id="pide">
+        <fieldset>
+          <legend>Monta la tuya</legend>
+          <label><input type="checkbox" name="p" value="varias secciones" data-m="sec" checked><span class="i-check"></span><span><b>Varias secciones</b><small>Servicios, equipo, trabajos, contacto</small></span></label>
+          <label><input type="checkbox" name="p" value="galería de trabajos" data-m="gal" checked><span class="i-check"></span><span><b>Galería de trabajos</b><small>Para que se vea lo que haces</small></span></label>
+          <label><input type="checkbox" name="p" value="animaciones a medida" data-m="ani" checked><span class="i-check"></span><span><b>Animaciones a medida</b><small>Movimiento pensado para tu marca</small></span></label>
+          <label><input type="checkbox" name="p" value="panel para cambiarla yo" data-m="pan"><span class="i-check"></span><span><b>Panel propio</b><small>Cambias textos y fotos sin tocar código</small></span></label>
+          <label><input type="checkbox" name="p" value="formulario de presupuesto o contacto" data-m="for"><span class="i-check"></span><span><b>Formulario</b><small>Presupuestos y contacto por WhatsApp o correo</small></span></label>
+          <label><input type="checkbox" name="p" value="una escena en 3D" data-m="tri"><span class="i-check"></span><span><b>Escena en 3D</b><small>Como las de la portada de esta página</small></span></label>
+        </fieldset>
+        <label class="campo" for="negocio">¿Qué negocio tienes?</label>
+        <input id="negocio" type="text" maxlength="80" autocomplete="organization" placeholder="Una floristería de barrio">
+        <a class="boton grande js-wa" id="pide-wa" data-asunto="diseno" href="https://wa.me/34636561315?text=Hola%2C%20quiero%20una%20web%20de%20dise%C3%B1o%20para%20mi%20negocio." target="_blank" rel="noopener">Pedir presupuesto <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+        <p class="nota">Se abre WhatsApp con esto ya escrito: <q id="pide-txt">Hola, quiero una web de diseño para mi negocio.</q></p>
+      </form>
+      <div class="plano" id="plano" aria-hidden="true">
+        <div class="iso">
+          <div class="hoja">
+            <i class="h-h1"></i><i class="h-h2"></i><i class="h-p"></i><i class="h-p corta"></i><i class="h-b"></i><u class="z-pan"></u><u class="z-for"></u><u class="z-ani"></u><u class="z-gal"></u><u class="z-sec"></u>
+          </div>
+          <div class="pieza z-nav"><svg><use href="#logo"/></svg><i></i><i></i><i></i></div>
+          <div class="pieza z-foto"><img src="img/portada-casa.webp" alt="" loading="lazy"></div>
+          <div class="pieza z-sec" data-z="sec"><i><u></u></i><i><u></u></i><i><u></u></i></div>
+          <div class="pieza z-gal" data-z="gal"><img src="img/portada-mesa.webp" alt="" loading="lazy"><img src="img/portada-globo.webp" alt="" loading="lazy"><img src="img/portada-casa.webp" alt="" loading="lazy"></div>
+          <div class="pieza z-ani" data-z="ani"><svg viewBox="0 0 200 90"><path id="curva" d="M8 78C60 78 52 12 100 12s44 66 92 66" fill="none" stroke="currentColor" stroke-width="3"/><rect x="-8" y="-8" width="16" height="16" class="cuadro"><animateMotion dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keyPoints="0;1;0" keySplines=".6 0 .2 1;.6 0 .2 1"><mpath href="#curva"/></animateMotion></rect></svg></div>
+          <div class="pieza z-pan" data-z="pan"><b></b><i></i><i></i><i></i><em></em></div>
+          <div class="pieza z-for" data-z="for"><i></i><i></i><b></b></div>
+          <div class="z-tri" data-z="tri"><s></s><s></s><s></s><s></s><s></s></div>
         </div>
-        <p class="proof rise d5">Webs ya publicadas: <a href="#trabajos">Global Interiorismo</a> y <a href="#trabajos">Luque!</a></p>
-      </div>
-      <div class="rise d5">
-        <p class="price">50&nbsp;€<small style="margin-left:0">pago único</small></p>
-        <p class="spec-note" style="font-style:normal">Se paga al entregar, por Bizum o transferencia.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">01</span><h2>Qué incluye</h2></div>
-      <div class="reveal">
-        <ul class="incl">
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Una landing con todo lo importante<small>Una página con quiénes sois, servicios o carta, horario, ubicación y fotos.</small></span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Botón de llamar o de WhatsApp<small>Que el cliente os contacte con un toque, sin copiar números.</small></span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Pensada para el móvil<small>Que es donde os van a buscar.</small></span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Un año de dominio incluido<small>vuestronegocio.es o similar, registrado a vuestro nombre.</small></span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Un mes de cambios gratis<small>Desde el día de la entrega.</small></span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8.5l4 4 8-9" stroke="currentColor" stroke-width="1.6"/></svg><span>Publicada sin coste de alojamiento<small>En GitHub Pages, mientras ese servicio siga siendo gratuito.</small></span></li>
-        </ul>
-      </div>
+<!-- ───────── Webs por 50 € ───────── -->
+<section class="cincuenta" id="cincuenta">
+  <div class="ancho cin-tit"><h2 data-sube>Y si te basta con una sola página</h2><strong>50 €</strong></div>
+  <div class="ancho cin-rejilla">
+    <div class="cin-txt">
+      <p class="entra">Pago único y sin cuotas. Primero la ves y, si te gusta, te la quedas, sin compromiso.</p>
+      <ul>
+        <li><b>Todo lo importante en una página.</b> Quién eres, servicios o carta, horario, ubicación y fotos.</li>
+        <li><b>Botón de llamar o de WhatsApp.</b> Te contactan con un toque, sin copiar números.</li>
+        <li><b>Pensada para el móvil,</b> que es donde te van a buscar.</li>
+        <li><b>Un año de dominio.</b> tunegocio.es o similar, registrado a tu nombre.</li>
+        <li><b>Un mes de cambios gratis</b> desde el día de la entrega.</li>
+        <li><b>Alojamiento gratuito.</b> Tenerla publicada no te cuesta nada al mes.</li>
+      </ul>
+      <a class="boton grande js-wa" data-asunto="cincuenta" href="https://wa.me/34636561315?text=Hola%2C%20quiero%20mi%20web%20por%2050%20%E2%82%AC.%20Te%20he%20visto%20en%20la%20web." target="_blank" rel="noopener">Quiero la mía por 50 € <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+      <p class="nota">Por WhatsApp. Entrega en menos de una semana desde que tengo tus textos y fotos.</p>
     </div>
-  </section>
+    <div class="moviles" id="moviles">
+      <figure style="--n:0"><div><img src="img/movil-taberna.webp" alt="Ejemplo de landing para una taberna, vista en el móvil" loading="lazy" width="460" height="3312"></div><figcaption>Taberna</figcaption></figure>
+      <figure style="--n:1"><div><img src="img/movil-fisio.webp" alt="Ejemplo de landing para una clínica de fisioterapia, vista en el móvil" loading="lazy" width="460" height="3312"></div><figcaption>Fisioterapia</figcaption></figure>
+      <figure style="--n:2"><div><img src="img/movil-barberia.webp" alt="Ejemplo de landing para una barbería, vista en el móvil" loading="lazy" width="460" height="3312"></div><figcaption>Barbería</figcaption></figure>
+      <figure style="--n:3"><div><img src="img/movil-veterinaria.webp" alt="Ejemplo de landing para una clínica veterinaria, vista en el móvil" loading="lazy" width="460" height="3312"></div><figcaption>Veterinaria</figcaption></figure>
+    </div>
+  </div>
+  <div class="ancho plazas">
+    <p><b>Quedan <span data-libres>48</span> plazas a este precio.</b> Son 50 porque quiero sumar negocios reales a los que ya tengo publicados.</p>
+    <div class="ies" id="ies" role="img" aria-label="50 plazas, quedan 48"></div>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">02</span><h2>Cómo funciona</h2></div>
-      <div class="steps reveal">
-        <div class="step"><span class="big" aria-hidden="true">01</span><div><h3>Me escribís</h3><p>Me contáis qué negocio tenéis y os enseño una propuesta de cómo podría quedar vuestra web.</p></div></div>
-        <div class="step"><span class="big" aria-hidden="true">02</span><div><h3>Me pasáis textos y fotos</h3><p>Lo que queráis contar: servicios, precios, horario, fotos y el nombre de dominio que os guste.</p></div></div>
-        <div class="step"><span class="big" aria-hidden="true">03</span><div><h3>La entrego en menos de una semana</h3><p>Y entonces pagáis los 50 €, por Bizum o transferencia.</p></div></div>
-        <div class="step"><span class="big" aria-hidden="true">04</span><div><h3>Un mes de cambios</h3><p>Durante el primer mes os cambio lo que necesitéis, sin coste.</p></div></div>
-      </div>
-    </div>
-  </section>
+<!-- ───────── Precios ───────── -->
+<section class="precios" id="precios">
+  <div class="ancho">
+    <h2 data-sube>Precios</h2>
+    <div class="tarifa"><h3>Landing</h3><p>Una página con todo lo importante. Precio para las 50 primeras; después costará entre 150 y 250 €.</p><strong>50 €</strong></div>
+    <div class="tarifa"><h3>Web con panel</h3><p>Varias secciones, tus trabajos y un panel para cambiar textos y fotos sin tocar código. Dentro de las 50 plazas; después, desde 400 €.</p><strong>100 €</strong></div>
+    <div class="tarifa"><h3>Web de diseño</h3><p>Diseño propio de principio a fin, con las galerías, secciones, animaciones y panel que te hagan falta. Como las de Lidia Luque y Global.</p><strong>Lo hablamos</strong></div>
+    <p class="nota">Se paga una sola vez, por Bizum o transferencia. Sin cuotas ni mantenimiento.</p>
+  </div>
+</section>
 
-  <section id="trabajos">
-    <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">03</span><h2>Webs ya publicadas</h2></div>
-      <div class="reveal">
-        <p class="about" style="margin:0 0 22px;font-size:clamp(18px,.9vw + 15px,22px);line-height:1.5;max-width:56ch">Hago desde una landing sencilla como la de esta oferta hasta webs de diseño a medida, con panel para que las cambiéis vosotros. Dos clientes reales:</p>
-        <div class="cases">
-          <a class="case" href="https://global-interiorismos-web.vercel.app/" target="_blank" rel="noopener"><img src="img/global-hero.webp" alt="Portada de la web de Global Interiorismo y Proyectos" loading="lazy" width="1440" height="900"><h3>Global Interiorismo y Proyectos</h3><p>Empresa de construcción y reformas. Web de empresa con sus obras reales, presupuesto por teléfono, WhatsApp o formulario, y un editor para cambiar textos y fotos sin tocar código.</p><span class="mono">Ver la web ↗</span></a>
-          <a class="case" href="https://lidialuque.com/" target="_blank" rel="noopener"><img src="img/lidia-intro.webp" alt="Pantalla de entrada de la web de Lidia Luque" loading="lazy" width="1440" height="900"><h3>Luque! · Lidia Luque</h3><p>Directora de fotografía. Portfolio de diseño a medida con galería interactiva, visor de proyectos y un panel privado desde el que ella sube y ordena su trabajo.</p><span class="mono">lidialuque.com ↗</span></a>
-        </div>
-      </div>
+<!-- ───────── Cómo va + quién ───────── -->
+<section class="pasos" aria-label="Cómo trabajo">
+  <div class="ancho">
+    <h2 data-sube>De un mensaje a tu web publicada</h2>
+    <ol id="pasos">
+      <li><i></i><h3>Me escribes</h3><p>Me cuentas qué negocio tienes y qué te gustaría que hiciera tu web.</p></li>
+      <li><i></i><h3>Te enseño una propuesta</h3><p>Con tus textos y tus fotos, para que veas cómo quedaría la tuya y no una de muestra.</p></li>
+      <li><i></i><h3>La afinamos</h3><p>Me dices qué cambiar. Si te gusta, te la quedas; si no, no hay compromiso.</p></li>
+      <li><i></i><h3>La publico</h3><p>Con tu dominio, a tu nombre. Y durante el primer mes te cambio lo que necesites.</p></li>
+    </ol>
+    <div class="yo">
+      <p>Soy Ángel Rubio, estudiante de Ingeniería Informática. Hablas conmigo desde el primer mensaje, y soy yo quien diseña y programa tu web.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">04</span><h2>Y así puede quedar la vuestra</h2></div>
-      <div class="reveal">
-        <div class="shots"><figure style="margin:0" class="shot"><img src="img/ejemplo-0.webp" alt="Maqueta de ejemplo: Barbería" loading="lazy" width="540" height="1080"><span class="mono">Barbería</span></figure><figure style="margin:0" class="shot"><img src="img/ejemplo-1.webp" alt="Maqueta de ejemplo: Taberna" loading="lazy" width="540" height="1080"><span class="mono">Taberna</span></figure><figure style="margin:0" class="shot"><img src="img/ejemplo-2.webp" alt="Maqueta de ejemplo: Clínica de fisioterapia" loading="lazy" width="540" height="1080"><span class="mono">Clínica de fisioterapia</span></figure><figure style="margin:0" class="shot"><img src="img/ejemplo-3.webp" alt="Maqueta de ejemplo: Veterinaria" loading="lazy" width="540" height="1080"><span class="mono">Veterinaria</span></figure></div>
-        <p class="spec-note" style="margin-top:18px">Propuestas de landing para tipos de negocio habituales, vistas en el móvil. A cada negocio que me escribe le preparo la suya antes de que decida nada.</p>
-      </div>
+<section class="preguntas" id="preguntas">
+  <div class="ancho dos">
+    <h2 data-sube>Preguntas</h2>
+    <div>
+      <details><summary>¿Cuánto cuesta una web de diseño?<i></i></summary><p>Depende de lo que necesites: no es lo mismo un portfolio con galería interactiva que una web de empresa con editor. Me lo cuentas, te digo cómo lo haría y te paso un presupuesto antes de empezar.</p></details>
+      <details><summary>¿Hay cuotas o mantenimiento?<i></i></summary><p>No. Se paga una sola vez. Si más adelante quieres algún cambio, se presupuesta aparte.</p></details>
+      <details><summary>¿Y si no me gusta?<i></i></summary><p>En la web de 50 €, primero la ves y, si te gusta, te la quedas. Si no, no pasa nada, sin compromiso. Y puedes ver antes trabajo real: <a href="https://lidialuque.com/" target="_blank" rel="noopener">lidialuque.com</a> y <a href="https://global-interiorismos-web.vercel.app/" target="_blank" rel="noopener">la web de Global Interiorismo</a>.</p></details>
+      <details><summary>¿Cuánto tarda?<i></i></summary><p>La landing de 50 €, menos de una semana desde que me pasas los textos y las fotos. Una web de diseño lleva más, y el plazo va en el presupuesto.</p></details>
+      <details><summary>¿De quién es el dominio?<i></i></summary><p>Tuyo. Se registra a tu nombre y con tu correo. En la landing de 50 € el primer año va incluido; a partir del segundo, si quieres seguir con él, lo renuevas tú directamente con el registrador.</p></details>
+      <details><summary>¿Y si quiero cambiar algo después del primer mes?<i></i></summary><p>Me escribes y lo hablamos. Si prefieres cambiarla tú cuando quieras, la web con panel es la tuya.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">05</span><h2>¿Por qué tan barato?</h2></div>
-      <div class="about reveal">
-        <p>Soy Ángel Rubio, estudiante de Ingeniería Informática, y diseño webs para negocios.</p>
-        <p>Los 50 € son para una landing de una página. <strong>Quiero sumar más negocios reales a los que ya tengo publicados.</strong> Por eso hay 50 plazas a este precio, y no más.</p>
-        <p>Si necesitáis varias secciones y un panel, también hay precio de oferta. Y si buscáis algo a medida, como las webs de Global o de Luque!, lo hablamos y os hago un presupuesto personalizado. Lo tenéis todo en <a href="#precios">precios</a>, más abajo.</p>
-      </div>
+<!-- ───────── Contacto ───────── -->
+<section class="contacto" id="contacto">
+  <div class="ancho">
+    <h2 data-sube>Cuéntame qué negocio tienes</h2>
+    <div class="con-fila">
+      <a class="boton grande js-wa" data-asunto="general" href="https://wa.me/34636561315?text=Hola%2C%20quiero%20una%20web%20para%20mi%20negocio.%20Te%20he%20visto%20en%20la%20web." target="_blank" rel="noopener">Escríbeme por WhatsApp <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+      <p>636 561 315. Respondo normalmente el mismo día.<br>También por <a href="mailto:angelrubio.ffffff@gmail.com?subject=Quiero%20una%20web%20para%20mi%20negocio">correo</a> o por <a href="https://www.instagram.com/moderniza.ia/" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
-  </section>
-
-  <section id="precios">
-    <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">06</span><h2>Precios</h2></div>
-      <div class="reveal">
-        <div class="items">
-          <div class="item"><h3>Landing · 50 € <s style="opacity:.55;font-weight:400">150-250 €</s></h3><p>Una página con todo lo importante. 50 € para las 50 primeras. Después costará entre 150 y 250 €.</p></div>
-          <div class="item"><h3>Web con panel · 100 € <s style="opacity:.55;font-weight:400">desde 400 €</s></h3><p>Varias secciones, vuestros trabajos y un panel para cambiar textos y fotos sin tocar código. 100 € para las 50 primeras plazas; después, desde 400 €.</p></div>
-          <div class="item"><h3>Diseño a medida · Lo hablamos</h3><p>Diseño propio de principio a fin, con las galerías, secciones y panel que os hagan falta. Como las webs de Global Interiorismo y Lidia Luque. El precio es personalizado: me contáis qué necesitáis y os paso un presupuesto.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">07</span><h2>Preguntas</h2></div>
-      <div class="faq reveal">
-<details><summary>¿Hay cuotas o mantenimiento?</summary><p>No. Se paga una sola vez. Si más adelante queréis algún cambio, se presupuesta aparte.</p></details>
-<details><summary>¿Cuándo se paga?</summary><p>Al entregar la web, por Bizum o transferencia. No pagáis nada por adelantado.</p></details>
-<details><summary>¿Cuánto tarda?</summary><p>Menos de una semana desde que me pasáis los textos y las fotos.</p></details>
-<details><summary>¿De quién es el dominio?</summary><p>Vuestro. Se registra a vuestro nombre y con vuestro correo. El primer año va incluido; a partir del segundo, si queréis seguir con él, lo renováis vosotros directamente con el registrador.</p></details>
-<details><summary>¿Y si quiero cambiar algo después del primer mes?</summary><p>Me escribís y lo hablamos.</p></details>
-<details><summary>¿Cómo sé que vais a cumplir?</summary><p>No pagáis nada hasta que la web está publicada. Y podéis ver antes trabajo real: <a href="https://global-interiorismos-web.vercel.app/" target="_blank" rel="noopener">la web de Global Interiorismo</a> y <a href="https://lidialuque.com/" target="_blank" rel="noopener">lidialuque.com</a>.</p></details>
-<details><summary>¿Hacéis webs más completas?</summary><p>Sí. Desde webs de empresa con varias secciones y editor propio hasta portfolios de diseño a medida. Dentro de las 50 plazas, la web con panel cuesta 100 € (después, desde 400 €). El diseño a medida, como el de Global Interiorismo o Lidia Luque, tiene un precio personalizado: lo hablamos según lo que necesitéis.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contacto">
-    <div class="wrap sec-grid">
-      <div class="sec-head reveal"><span class="num">08</span><h2>Contacto</h2></div>
-      <div class="reveal">
-        <a class="mailto js-wa" href="https://wa.me/34636561315?text=Hola%2C%20quiero%20mi%20web%20por%2050%20%E2%82%AC.%20Os%20he%20visto%20en%20la%20web." target="_blank" rel="noopener">WhatsApp · 636 561 315</a>
-        <p class="note">Contadme qué negocio tenéis y os respondo normalmente el mismo día. Si lo preferís, también por <a href="mailto:angelrubio.ffffff@gmail.com?subject=Quiero%20mi%20web%20por%2050%20%E2%82%AC&body=Hola%2C%20estoy%20interesado%20en%20la%20web%20por%2050%20%E2%82%AC.%0A%0AMi%20negocio%20se%20llama%3A%20%0AA%20qu%C3%A9%20se%20dedica%3A%20%0AMi%20tel%C3%A9fono%20%28si%20prefer%C3%ADs%20llamada%29%3A%20%0A%0AGracias.">correo</a> o por <a href="https://www.instagram.com/moderniza.ia/">Instagram</a>.</p>
-        <p style="margin:26px 0 0"><a class="cta js-wa" href="https://wa.me/34636561315?text=Hola%2C%20quiero%20mi%20web%20por%2050%20%E2%82%AC.%20Os%20he%20visto%20en%20la%20web." target="_blank" rel="noopener">Quiero la mía <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></a></p>
-      </div>
-    </div>
-  </section>
+  </div>
+  <svg class="firma" aria-hidden="true"><use href="#logo"/></svg>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span class="mono">moderniza.ai · @moderniza.ia</span>
-    <span class="mono">Quedan 48 de 50 plazas · <a href="privacidad/">Privacidad</a></span>
-  </div>
+<footer class="pie">
+  <span>© 2026 moderniza</span>
+  <a href="https://www.instagram.com/moderniza.ia/" target="_blank" rel="noopener">@moderniza.ia</a>
+  <a href="privacidad/">Privacidad</a>
 </footer>
-
-<script>
-  // Origen del contacto: ?o=ig | tiktok | correo | historia (D1). Cambia el texto del WhatsApp.
-  (function(){
-    var o=(new URLSearchParams(location.search).get('o')||new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();
-    var map={ig:'en Instagram',instagram:'en Instagram',tiktok:'en TikTok',correo:'en vuestro correo',email:'en vuestro correo',historia:'en una historia de Instagram'};
-    var donde=map[o]||'en la web';
-    var txt='Hola, quiero mi web por 50 €. Os he visto '+donde+'.';
-    document.querySelectorAll('a.js-wa').forEach(function(a){a.href='https://wa.me/34636561315?text='+encodeURIComponent(txt);});
-  })();
-</script>
-<script>
-  (function(){
-    var els = document.querySelectorAll('.reveal');
-    if(!('IntersectionObserver' in window)){
-      els.forEach(function(e){e.classList.add('in')});
-      return;
-    }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    els.forEach(function(e){io.observe(e)});
-  })();
-</script>
+<script src="js/sitio.js" defer></script>
 </body>
 </html>
