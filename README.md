@@ -24,4 +24,6 @@ Los botones llevan la clase `js-wa` (la usa el contador; no la quites) y `data-a
 
 `worker.js` corre delante de los assets (`run_worker_first: true`). En cada página HTML apunta una visita en la base D1 `moderniza-stats` (origen `?o=`, país, móvil o escritorio, si parece bot) e inyecta al final del `<body>` un script invisible que avisa a `/t` cuando alguien pulsa un botón `a.js-wa` (WhatsApp). No guarda IP, cookies ni datos personales. Esquema en `schema.sql`.
 
+También sirve los `.mp4` por trozos (`Range`/206): sin eso, el iPhone no reproduce la galería de Lidia.
+
 Desplegar siempre con `npx wrangler deploy` desde esta carpeta para no perder el contador.
