@@ -26,6 +26,27 @@ async function apuntar(env, tipo, origen, ruta, d) {
   ).bind(tipo, origen, d.ref, d.pais, d.movil, d.bot, ruta).run();
 }
 
+// Safari (iPhone) solo reproduce vídeo si el servidor responde por trozos (206) y los assets
+// de Workers devuelven siempre el fichero entero: aquí se corta el trozo pedido.
+// https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/#range-requests
+async function servirVideo(request, env) {
+  const res = await env.ASSETS.fetch(request);
+  if (res.status !== 200) return res;
+  const cabeceras = new Headers(res.headers);
+  cabeceras.set('accept-ranges', 'bytes');
+  const pedido = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get('range') || '').trim());
+  if (request.method !== 'GET' || !pedido || (!pedido[1] && !pedido[2])) return new Response(res.body, { status: 200, headers: cabeceras });
+
+  const datos = await res.arrayBuffer(), total = datos.byteLength;
+  // «bytes=-500» son los últimos 500; «bytes=500-» va hasta el final
+  const inicio = pedido[1] ? Number(pedido[1]) : Math.max(0, total - Number(pedido[2]));
+  const fin = pedido[1] && pedido[2] ? Math.min(Number(pedido[2]), total - 1) : total - 1;
+  if (inicio >= total || inicio > fin) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${total}` } });
+  cabeceras.set('content-range', `bytes ${inicio}-${fin}/${total}`);
+  cabeceras.set('content-length', String(fin - inicio + 1));
+  return new Response(datos.slice(inicio, fin + 1), { status: 206, headers: cabeceras });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -39,6 +60,8 @@ export default {
       }
       return new Response(null, { status: 204 });
     }
+
+    if (url.pathname.endsWith('.mp4')) return servirVideo(request, env);
 
     const res = await env.ASSETS.fetch(request);
     const html = (res.headers.get('content-type') || '').includes('text/html');
