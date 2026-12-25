@@ -104,12 +104,16 @@
   /* ───── Todo lo que va con el scroll ───── */
   const casos = $$('[data-caso]').map(c => { const m = $('.marco', c), g = document.createElement('span'); g.className = 'guia'; m.append(g); return { c, m, largo: m.classList.contains('largo') ? $('img', m) : null }; });
   const moviles = $('#moviles'), pant = $$('img', moviles), firma = $('.firma'), contacto = $('#contacto'), pie = $('.pie'), portada = $('.portada');
-  let yAnt = scrollY, pedido = false;
+  // La barra se esconde al bajar y vuelve al subir. Se mide desde el último cambio de sentido (yRef), no de un fotograma a otro:
+  // así ni la inercia, ni un dedo lento, ni el rebote de Safari al final de la página la hacen parpadear.
+  let yRef = scrollY, baja = true, pedido = false;
   function alScroll() {
-    pedido = false; const y = scrollY, H = innerHeight;
-    const fin = portada.offsetHeight - 90;
-    cab.classList.toggle('arriba', y < fin); cab.classList.toggle('fija', y >= fin);
-    cab.classList.toggle('sube', y >= fin && y > yAnt + 2 && !cab.contains(document.activeElement)); if (Math.abs(y - yAnt) > 2) yAnt = y;
+    pedido = false; const H = innerHeight, y = lim(scrollY, 0, document.documentElement.scrollHeight - H);
+    const fin = portada.offsetHeight - 90 + (cab.classList.contains('arriba') ? 24 : 0); // margen para que no dude justo en el límite
+    if (baja ? y > yRef : y < yRef) yRef = y;
+    else if (Math.abs(y - yRef) > (baja ? 24 : 8)) { baja = !baja; yRef = y; }
+    cab.classList.toggle('arriba', y < fin); cab.classList.toggle('tope', y < 40); cab.classList.toggle('fija', y >= fin);
+    cab.classList.toggle('sube', y >= fin && baja && !$(':focus-visible', cab));
     if (quieto.matches) return;
     casos.forEach(({ c, m, largo }) => {
       const r = c.getBoundingClientRect(); if (r.bottom < -H || r.top > H) return;
