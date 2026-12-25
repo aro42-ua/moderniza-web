@@ -120,7 +120,7 @@ img,svg{display:block;max-width:100%}
   .puertas{grid-template-columns:1fr}.puerta{padding-block:14px}.puerta svg{width:28px}
   .m-papel h1{font-size:min(18.4vw,15.5vh)}.m-papel .m-txt{bottom:84px}
   .m-mesa b{font-size:min(34vw,20vh);width:auto;white-space:nowrap}.m-casa b{font-size:min(30vw,20vh)}
-  .m-mesa img,.m-casa img,.m-globo img{object-position:50% 60%}
+  .m-casa img,.m-globo img{object-position:50% 60%}.m-mesa img{object-position:50% 0}
   .i-barra{--w:20px}.i-canto{width:10px;margin-left:-5px}
   .m-globo .m-txt{bottom:78px}.pausa{bottom:14px;right:auto;left:var(--lado)}
 }
@@ -146,9 +146,9 @@ img,svg{display:block;max-width:100%}
 .caso .guia{position:absolute;z-index:2;top:0;bottom:0;left:calc(var(--e,1)*100%);width:18px;margin-left:-9px;background:var(--naranja)}
 @media(max-width:900px){
   .caso{height:190vh}
-  .caso-fijo,.c-global .caso-fijo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:26px;padding:76px var(--lado) 24px}
+  .caso-fijo,.c-global .caso-fijo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,min(46svh,(100vw - 2*var(--lado))/1.08)) auto;align-content:center;gap:26px;padding:76px var(--lado) 24px}
   .caso-txt,.c-global .caso-txt{order:2}
-  .marco{height:auto;aspect-ratio:16/11}.marco.largo,.c-luque .marco{aspect-ratio:1/1;max-height:46svh;width:100%}.para{margin-top:0}
+  .marco{height:100%;min-height:0;width:100%}.c-luque .marco video{object-fit:cover;object-position:50% 0}.para{margin-top:0}
   .caso p{margin:12px 0 14px;line-height:1.45}
 }
 
