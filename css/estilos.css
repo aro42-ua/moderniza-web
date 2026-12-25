@@ -54,9 +54,11 @@ img,svg{display:block;max-width:100%}
 @media(hover:hover){.barra nav a:hover::after{transform:none;transform-origin:left}}
 .barra.fija{background:var(--papel)}
 .barra.fija::after{opacity:1}
-.barra.sube{transform:translateY(-100%)}
+.barra.sube{transform:translateY(-100%);opacity:0;pointer-events:none}
+.barra.sube:has(:focus-visible){transform:none;opacity:1;pointer-events:auto}
 /* En la portada manda la copia de cada mundo; la barra real solo recoge los clics */
 .js .barra.arriba{opacity:0}
+.js .barra.arriba:not(.tope){pointer-events:none}
 .js .barra.arriba:focus-within{opacity:1;background:var(--papel)}
 .mundo .barra{position:absolute;z-index:3;opacity:1!important;background:none;pointer-events:none}
 .mundo .barra .boton{background:var(--bt,var(--tinta));color:var(--btx,#fff)}
