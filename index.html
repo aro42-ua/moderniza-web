@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315171A'/%3E%3Crect x='12.5' y='12' width='7' height='14' fill='%23FF5A1F'/%3E%3Crect x='12.5' y='4' width='7' height='6' fill='%23FF5A1F'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/host.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -55,15 +56,15 @@
       </div>
     </div>
     <div class="mundo m-mesa" data-mundo="mesa" aria-hidden="true">
-      <picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada-mesa-v.webp"><img src="img/portada-mesa.webp" alt="" width="2000" height="1250" decoding="async"></picture>
+      <picture><source type="image/avif" media="(max-aspect-ratio:1/1)" srcset="img/portada-mesa-v.avif"><source media="(max-aspect-ratio:1/1)" srcset="img/portada-mesa-v.webp"><source type="image/avif" srcset="img/portada-mesa.avif"><img src="img/portada-mesa.webp" alt="" width="2000" height="1250" decoding="async"></picture>
       <div class="m-txt"><p>Una casa de comidas, por ejemplo.</p><b>O así.</b></div>
     </div>
     <div class="mundo m-casa" data-mundo="casa" aria-hidden="true">
-      <picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada-casa-v.webp"><img src="img/portada-casa.webp" alt="" width="2000" height="1250" decoding="async"></picture>
+      <picture><source type="image/avif" media="(max-aspect-ratio:1/1)" srcset="img/portada-casa-v.avif"><source media="(max-aspect-ratio:1/1)" srcset="img/portada-casa-v.webp"><source type="image/avif" srcset="img/portada-casa.avif"><img src="img/portada-casa.webp" alt="" width="2000" height="1250" decoding="async"></picture>
       <div class="m-txt"><p>Un estudio de arquitectura, por ejemplo.</p><b>O así.</b></div>
     </div>
     <div class="mundo m-globo" data-mundo="globo" aria-hidden="true">
-      <picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada-globo-v.webp"><img src="img/portada-globo.webp" alt="" width="2000" height="1250" decoding="async"></picture>
+      <picture><source type="image/avif" media="(max-aspect-ratio:1/1)" srcset="img/portada-globo-v.avif"><source media="(max-aspect-ratio:1/1)" srcset="img/portada-globo-v.webp"><source type="image/avif" srcset="img/portada-globo.avif"><img src="img/portada-globo.webp" alt="" width="2000" height="1250" decoding="async"></picture>
       <div class="m-txt"><p>Una heladería, por ejemplo.</p></div>
     </div>
     <div class="i-barra" id="ibarra" role="slider" tabindex="0" aria-label="Arrastra para rediseñar la portada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Diseño de moderniza">
@@ -101,7 +102,7 @@
         <a class="enlace" href="https://global-interiorismos-web.vercel.app/" target="_blank" rel="noopener">Ver la web de Global <svg aria-hidden="true"><use href="#sale"/></svg></a>
       </div>
       <a class="marco largo" href="https://global-interiorismos-web.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <img src="img/global-pagina.webp" alt="" width="1120" height="7763" loading="lazy" decoding="async">
+        <picture><source type="image/avif" srcset="img/global-pagina.avif"><img src="img/global-pagina.webp" alt="" width="1120" height="7763" loading="lazy" decoding="async"></picture>
       </a>
     </div>
   </article>
@@ -136,9 +137,9 @@
             <i class="h-h1"></i><i class="h-h2"></i><i class="h-p"></i><i class="h-p corta"></i><i class="h-b"></i><u class="z-pan"></u><u class="z-for"></u><u class="z-ani"></u><u class="z-gal"></u><u class="z-sec"></u>
           </div>
           <div class="pieza z-nav"><svg><use href="#logo"/></svg><i></i><i></i><i></i></div>
-          <div class="pieza z-foto"><img src="img/portada-casa.webp" alt="" loading="lazy"></div>
+          <div class="pieza z-foto"><img src="img/mini-casa.webp" alt="" width="640" height="400" loading="lazy"></div>
           <div class="pieza z-sec" data-z="sec"><i><u></u></i><i><u></u></i><i><u></u></i></div>
-          <div class="pieza z-gal" data-z="gal"><img src="img/portada-mesa.webp" alt="" loading="lazy"><img src="img/portada-globo.webp" alt="" loading="lazy"><img src="img/portada-casa.webp" alt="" loading="lazy"></div>
+          <div class="pieza z-gal" data-z="gal"><img src="img/mini-mesa.webp" alt="" width="480" height="300" loading="lazy"><img src="img/mini-globo.webp" alt="" width="480" height="300" loading="lazy"><img src="img/mini-casa.webp" alt="" width="640" height="400" loading="lazy"></div>
           <div class="pieza z-ani" data-z="ani"><svg viewBox="0 0 200 90"><path id="curva" d="M8 78C60 78 52 12 100 12s44 66 92 66" fill="none" stroke="currentColor" stroke-width="3"/><rect x="-8" y="-8" width="16" height="16" class="cuadro"><animateMotion dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keyPoints="0;1;0" keySplines=".6 0 .2 1;.6 0 .2 1"><mpath href="#curva"/></animateMotion></rect></svg></div>
           <div class="pieza z-pan" data-z="pan"><b></b><i></i><i></i><i></i><em></em></div>
           <div class="pieza z-for" data-z="for"><i></i><i></i><b></b></div>
@@ -167,10 +168,10 @@
       <p class="nota">Por WhatsApp. Entrega en menos de una semana desde que tengo tus textos y fotos.</p>
     </div>
     <div class="moviles" id="moviles">
-      <figure style="--n:0"><div><img src="img/movil-taberna.webp" alt="Ejemplo de landing para una taberna, vista en el móvil" loading="lazy" width="460" height="3312"></div><figcaption>Taberna</figcaption></figure>
-      <figure style="--n:1"><div><img src="img/movil-fisio.webp" alt="Ejemplo de landing para una clínica de fisioterapia, vista en el móvil" loading="lazy" width="460" height="3312"></div><figcaption>Fisioterapia</figcaption></figure>
-      <figure style="--n:2"><div><img src="img/movil-barberia.webp" alt="Ejemplo de landing para una barbería, vista en el móvil" loading="lazy" width="460" height="3312"></div><figcaption>Barbería</figcaption></figure>
-      <figure style="--n:3"><div><img src="img/movil-veterinaria.webp" alt="Ejemplo de landing para una clínica veterinaria, vista en el móvil" loading="lazy" width="460" height="3312"></div><figcaption>Veterinaria</figcaption></figure>
+      <figure style="--n:0"><div><picture><source type="image/avif" srcset="img/movil-taberna.avif"><img src="img/movil-taberna.webp" alt="Ejemplo de landing para una taberna, vista en el móvil" loading="lazy" width="460" height="3312"></picture></div><figcaption>Taberna</figcaption></figure>
+      <figure style="--n:1"><div><picture><source type="image/avif" srcset="img/movil-fisio.avif"><img src="img/movil-fisio.webp" alt="Ejemplo de landing para una clínica de fisioterapia, vista en el móvil" loading="lazy" width="460" height="3312"></picture></div><figcaption>Fisioterapia</figcaption></figure>
+      <figure style="--n:2"><div><picture><source type="image/avif" srcset="img/movil-barberia.avif"><img src="img/movil-barberia.webp" alt="Ejemplo de landing para una barbería, vista en el móvil" loading="lazy" width="460" height="3312"></picture></div><figcaption>Barbería</figcaption></figure>
+      <figure style="--n:3"><div><picture><source type="image/avif" srcset="img/movil-veterinaria.avif"><img src="img/movil-veterinaria.webp" alt="Ejemplo de landing para una clínica veterinaria, vista en el móvil" loading="lazy" width="460" height="3312"></picture></div><figcaption>Veterinaria</figcaption></figure>
     </div>
   </div>
   <div class="ancho plazas">
