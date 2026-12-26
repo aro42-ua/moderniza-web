@@ -1,6 +1,11 @@
 .git
+.gitignore
+.wrangler
+node_modules
+dist
 wrangler.jsonc
 .assetsignore
 README.md
 worker.js
+construir.mjs
 schema.sql
