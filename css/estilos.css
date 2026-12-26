@@ -69,8 +69,8 @@ img,svg{display:block;max-width:100%}
 .escena{position:relative;flex:1;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .mundo{position:absolute;inset:0;overflow:hidden;visibility:hidden;contain:paint}
 .m-papel,.mundo.ver{visibility:visible}
-.mundo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(calc(1.1 - .1*var(--r,1)));will-change:transform}
-.m-txt{position:absolute;z-index:2;left:var(--lado);right:var(--lado);transform:translate3d(calc((1 - var(--r,1))*var(--d,1)*6vw),0,0)}
+.mundo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;will-change:transform}
+.m-txt{position:absolute;z-index:2;left:var(--lado);right:var(--lado);transform:translate3d(0,0,0)}
 .m-txt b{display:block;font-weight:400}
 .m-papel{background:var(--papel)}
 .m-papel .m-txt{bottom:clamp(28px,6.5vh,76px)}
@@ -98,8 +98,8 @@ img,svg{display:block;max-width:100%}
 .i-barra:active{cursor:grabbing}
 .i-barra>.i-cara,.i-barra>.i-canto,.i-barra>.i-sombra{position:absolute;top:calc(22% + var(--w)*1.55);bottom:0}
 .i-cara{left:0;width:100%;background:linear-gradient(90deg,var(--naranja-luz),var(--naranja) 16%,var(--naranja) 88%,#EE4A10)}
-.i-canto{left:50%;width:18px;margin-left:-9px;background:var(--naranja-som);transform:translateX(calc(var(--c,0)*(var(--w)*.5 + 1px))) scaleX(calc(max(var(--c,0),-1*var(--c,0))));z-index:-1}
-.i-sombra{left:50%;width:15vw;background:linear-gradient(90deg,rgba(20,10,0,.34),rgba(20,10,0,0));z-index:-2;opacity:var(--s,0)}
+.i-canto{left:50%;width:18px;margin-left:-9px;background:var(--naranja-som);transform:scaleX(0);z-index:-1}
+.i-sombra{left:50%;width:15vw;background:linear-gradient(90deg,rgba(20,10,0,.34),rgba(20,10,0,0));z-index:-2;opacity:0}
 .i-punto{position:absolute;top:22%;left:0;width:var(--w);height:var(--w);transition:transform .5s var(--sale)}
 .i-punto .i-cara,.i-punto .i-canto{position:absolute;top:0;height:100%}
 .i-punto .i-cara{display:grid;place-items:center;color:var(--tinta)}
