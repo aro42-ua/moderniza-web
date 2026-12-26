@@ -26,6 +26,8 @@
     $$('a', c).forEach(a => { a.removeAttribute('href'); a.classList.remove('js-wa'); });
     m.append(c);
   });
+  // El barrido escribe en cada fotograma: va directo a las piezas que se mueven, no en variables que hereda (y recalcula) todo el mundo
+  const piezas = mundos.map(m => ({ foto: $('img', m), texto: $('.m-txt', m) })), cantos = $$('.i-canto', barra), sombra = $('.i-sombra', barra);
   const nombres = { papel: 'Diseño de moderniza', mesa: 'Una casa de comidas', casa: 'Un estudio de arquitectura', globo: 'Una heladería' };
   let W = 0, bw = 0, p = 1, izq = 0, der = 1, anim = 0, reloj = 0, parado = quieto.matches, visible = true, cogida = false;
   const sig = i => (i + 1) % mundos.length;
@@ -34,7 +36,8 @@
   function pintar() {
     const fuera = W < 700 ? 8 : 0, x = p * W, bx = -fuera + p * (W - bw + 2 * fuera), corte = p * W, c = 1 - 2 * p;
     barra.style.transform = `translate3d(${bx.toFixed(2)}px,0,0)`;
-    barra.style.setProperty('--c', c.toFixed(3)); barra.style.setProperty('--s', lim(4 * p * (1 - p) * 1.4).toFixed(3));
+    cantos.forEach(e => e.style.transform = `translateX(calc(${c.toFixed(3)}*(var(--w)*.5 + 1px))) scaleX(${Math.abs(c).toFixed(3)})`);
+    sombra.style.opacity = lim(4 * p * (1 - p) * 1.4).toFixed(3);
     mundos.forEach((m, i) => {
       const es = i === izq ? 1 : i === der ? -1 : 0; m.classList.toggle('ver', !!es);
       if (i === 0) m.style.visibility = es ? 'visible' : 'hidden';
@@ -43,7 +46,9 @@
       const pleno = r > .9999;
       m.style.clipPath = pleno ? 'none' : es > 0 ? `inset(0 ${(W - corte).toFixed(1)}px 0 0)` : `inset(0 0 0 ${corte.toFixed(1)}px)`;
       m.style.zIndex = es > 0 ? 2 : 1;
-      m.style.setProperty('--r', r.toFixed(4)); m.style.setProperty('--d', es > 0 ? -1 : 1);
+      const { foto, texto } = piezas[i];
+      if (foto) foto.style.transform = `scale(${(1.1 - .1 * r).toFixed(5)})`;
+      texto.style.transform = `translate3d(${((r - 1) * es * 6).toFixed(4)}vw,0,0)`;
     });
     const v = p >= .5 ? izq : der;
     barra.setAttribute('aria-valuenow', Math.round(p * 100)); barra.setAttribute('aria-valuetext', nombres[mundos[v].dataset.mundo]);
@@ -148,6 +153,9 @@
     const t = `Hola, quiero una web de diseño para mi negocio${n ? ': ' + n.replace(/\.+$/, '') : ''}.${con}`;
     txt.textContent = t; enl.href = wa(`${t} Te he visto ${donde}.`);
   }
+  // El cuadro que recorre la curva repinta la página en cada fotograma: fuera de la vista se para
+  const curva3d = $('.z-ani svg', plano);
+  new IntersectionObserver(es => es.at(-1).isIntersecting ? curva3d.unpauseAnimations() : curva3d.pauseAnimations(), { rootMargin: '20% 0px' }).observe(plano);
   form.addEventListener('input', montar); form.addEventListener('submit', e => { e.preventDefault(); enl.click(); }); montar();
   if (matchMedia('(hover:hover)').matches && !quieto.matches) $('.taller').addEventListener('pointermove', e => iso.style.setProperty('--g', ((e.clientX / innerWidth - .5) * 14).toFixed(2)));
 }
