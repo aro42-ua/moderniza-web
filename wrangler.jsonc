@@ -1,14 +1,21 @@
 {
   // Web de la oferta moderniza (moderniza.es), servida como Worker con assets estáticos en Cloudflare.
-  // worker.js corre delante de los assets: apunta visitas a páginas HTML y clics de WhatsApp en D1 (sin cookies).
+  // worker.js corre delante de las páginas y los vídeos: apunta visitas a páginas HTML y clics de WhatsApp en D1 (sin cookies).
   "name": "moderniza-web",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  // Prepara dist/ antes de cada dev, preview y deploy. Sin dist/ recién hecho, wrangler falla y no se publica nada.
+  "build": {
+    "command": "node construir.mjs",
+    "watch_dir": ["index.html", "gracias", "privacidad", "css", "js", "img", "fonts", "promo", "worker.js", "construir.mjs"]
+  },
   "assets": {
-    "directory": "./",
+    "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": true
+    // Por worker.js van primero las páginas (acaban en «/»), /t y los vídeos. Lo demás se sirve directo y solo llega
+    // a worker.js si no existe. No excluir /a/ con «!/a/*»: un 404 de ahí saldría con caché de un año.
+    "run_worker_first": ["/", "/*/", "/t", "/*.mp4"]
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "moderniza-stats", "database_id": "920d0f40-954e-4620-952c-18ddf1a6e7b9" }

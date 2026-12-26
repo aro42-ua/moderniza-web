@@ -26,11 +26,24 @@ async function apuntar(env, tipo, origen, ruta, d) {
   ).bind(tipo, origen, d.ref, d.pais, d.movil, d.bot, ruta).run();
 }
 
+// construir.mjs publica los ficheros con la huella de su contenido en el nombre, en /a/ y /v/. Los que existen se guardan un año.
+// Quien tenga la página abierta desde antes de una publicación aún pide nombres viejos: se le da la versión actual, sin guardarla.
+const HUELLA = /^\/[av]\/(.+?)(\.[0-9a-f]{10})?(\.\w+)$/;
+
+async function asset(request, env, url) {
+  const res = await env.ASSETS.fetch(request), nombre = HUELLA.exec(url.pathname);
+  if (!nombre) return res;
+  if (res.status === 404) return env.ASSETS.fetch(new Request(new URL(`/${nombre[1]}${nombre[3]}`, url), request));
+  const cabeceras = new Headers(res.headers);
+  cabeceras.set('cache-control', 'public, max-age=31536000, immutable');
+  return new Response(res.body, { status: res.status, headers: cabeceras });
+}
+
 // Safari (iPhone) solo reproduce vídeo si el servidor responde por trozos (206) y los assets
 // de Workers devuelven siempre el fichero entero: aquí se corta el trozo pedido.
 // https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/#range-requests
-async function servirVideo(request, env) {
-  const res = await env.ASSETS.fetch(request);
+async function servirVideo(request, env, url) {
+  const res = await asset(request, env, url);
   if (res.status !== 200) return res;
   const cabeceras = new Headers(res.headers);
   cabeceras.set('accept-ranges', 'bytes');
@@ -61,9 +74,9 @@ export default {
       return new Response(null, { status: 204 });
     }
 
-    if (url.pathname.endsWith('.mp4')) return servirVideo(request, env);
+    if (url.pathname.endsWith('.mp4')) return servirVideo(request, env, url);
 
-    const res = await env.ASSETS.fetch(request);
+    const res = await asset(request, env, url);
     const html = (res.headers.get('content-type') || '').includes('text/html');
     if (request.method !== 'GET' || res.status !== 200 || !html) return res;
 
