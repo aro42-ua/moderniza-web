@@ -142,6 +142,7 @@ img,svg{display:block;max-width:100%}
 .marco{position:relative;display:block;height:min(100%,54vw);overflow:hidden;background:#111;border-radius:4px;clip-path:inset(0 calc((1 - var(--e,1))*100%) 0 0 round 4px)}
 .marco img,.marco video{width:100%;height:100%;object-fit:cover}
 .para{display:block;margin-top:10px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 15px var(--txt);cursor:pointer;opacity:.75;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.para:hover{opacity:1}.para[hidden]{display:none}
+.marco.largo picture{display:block}
 .marco.largo img{height:auto;will-change:transform}
 .c-luque .marco video{object-fit:contain}
 .c-luque .marco{box-shadow:none;background:var(--amarillo);outline:2px solid var(--tinta);outline-offset:-2px}
@@ -246,6 +247,8 @@ q{quotes:"«" "»";color:var(--tinta)}
 .moviles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,22px)}
 .moviles figure{transform:translate3d(0,calc((var(--k,0) - .5)*(var(--n) - 1.5)*-46px),0);will-change:transform}
 .moviles figure>div{aspect-ratio:9/19;overflow:hidden;border-radius:clamp(14px,1.7vw,26px);background:var(--tinta);border:clamp(4px,.42vw,7px) solid var(--tinta);box-shadow:0 30px 50px -26px rgba(30,20,5,.45)}
+/* sitio.js mide el padre de la imagen: el <picture> tiene que ocupar toda la pantalla del móvil */
+.moviles figure>div{position:relative}.moviles picture{position:absolute;inset:0}
 .moviles img{width:100%;height:auto;border-radius:clamp(9px,1.2vw,19px);will-change:transform}
 figcaption{margin-top:12px;font-size:15px;color:var(--gris);text-align:center}
 .plazas{margin-top:clamp(60px,8vw,130px)}
