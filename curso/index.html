@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude para tu negocio — curso de moderniza</title>
+<meta name="claude:search" content="Página de venta de un curso grabado en español para aprender a usar Claude en un negocio pequeño: correos, facturas y una web publicada. Muestra el temario en vídeos, el soporte por WhatsApp, las llamadas de grupo semanales y el precio del primer grupo. Estilo papel claro con tinta negra y acento naranja, como una landing de curso online.">
+<meta name="description" content="Curso grabado en español: crea tu propia web y tu sistema personal de tareas con Claude. Dudas por WhatsApp y una llamada en grupo cada semana durante el primer mes. Primer grupo: 50 €, IVA incluido.">
+<meta name="theme-color" content="#F3F1EC">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F1EC,#141414);--bg2:light-dark(#E7E3DA,#1E1D1B);--card:light-dark(#FFFFFF,#22211F);
+--ink:light-dark(#15171A,#F1EEE8);--ink2:light-dark(rgba(20,18,16,.68),rgba(241,238,232,.7));
+--rule:light-dark(rgba(20,18,16,.16),rgba(241,238,232,.16));--acc:#FF5A1F;--accink:light-dark(#C2410C,#FF7A45);
+--serif:Rockwell,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--sans:Bahnschrift,"Avenir Next","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(16px,5vw,64px)}
+h1,h2,h3{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6.4vw,60px);letter-spacing:-.035em}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:18px}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 12px;max-width:62ch}
+.mut{color:var(--ink2)}
+header.top{border-bottom:1px solid var(--rule)}
+header.top .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:18px;text-decoration:none}
+.mark i{width:14px;height:22px;background:var(--acc);display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;background:var(--ink);color:var(--bg);font:600 16px var(--sans);text-decoration:none;border:1px solid var(--ink);transition:background .2s,transform .2s}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-2px)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
+.ghost{background:transparent;color:var(--ink)}
+.hero{padding:clamp(40px,7vw,88px) 0;border-bottom:1px solid var(--rule)}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.lede{font-size:clamp(19px,1.1vw + 15px,23px);line-height:1.45;margin:20px 0 24px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-family:var(--sans);font-size:15px;color:var(--ink2)}
+.facts b{color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.price{font-family:var(--sans);font-size:15px;color:var(--ink2)}
+.price b{font-size:30px;color:var(--ink);letter-spacing:-.02em}
+/* chat mock */
+.win{background:var(--card);border:1px solid var(--rule);box-shadow:16px 16px 0 var(--bg2),17px 17px 0 var(--rule)}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--rule);font:13px var(--sans);color:var(--ink2)}
+.bar span{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.bar em{margin-left:8px;font-style:normal}
+.chat{padding:18px;display:grid;gap:12px;font-size:15.5px;line-height:1.5}
+.me{justify-self:end;background:var(--bg2);padding:10px 14px;max-width:88%;border-radius:14px 14px 4px 14px}
+.ai{max-width:94%}
+.ai small{display:block;font:600 13px var(--sans);color:var(--accink);margin-bottom:4px}
+.att{display:inline-block;font:13px var(--sans);border:1px solid var(--rule);padding:3px 8px;margin-bottom:6px;background:var(--card)}
+.note{font:13px var(--sans);color:var(--ink2);margin-top:22px}
+section{padding:clamp(48px,7vw,88px) 0;border-bottom:1px solid var(--rule)}
+section.alt{background:var(--bg2)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--rule);padding:22px}
+.card .n{font:600 44px/1 var(--sans);color:var(--acc);margin-bottom:12px;letter-spacing:-.03em}
+.card p{font-size:16px;margin:10px 0 0}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+ul.ok{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.ok li{padding-left:28px;position:relative}
+ul.ok li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:8px;border-left:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(-45deg)}
+ul.no li::before{border:0;width:14px;height:3px;background:var(--ink2);transform:none;top:.75em}
+details{background:var(--card);border:1px solid var(--rule);margin-bottom:12px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary h3{flex:1}
+summary .t{font:15px var(--sans);color:var(--ink2);white-space:nowrap}
+summary::after{content:"+";font:600 24px/1 var(--sans);color:var(--acc)}
+details[open] summary::after{content:"–"}
+ol.vids{margin:0;padding:0 20px 18px 20px;list-style:none;display:grid;gap:2px}
+ol.vids li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--rule);font-size:16px}
+ol.vids li b{font:600 14px var(--sans);color:var(--ink2);padding-top:2px}
+ol.vids li span.d{font:14px var(--sans);color:var(--ink2)}
+.total{font:15px var(--sans);color:var(--ink2);margin-top:14px}
+.sup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.sup .card h3{margin-bottom:8px}
+.dates{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dates span{font:600 14px var(--sans);border:1px solid var(--rule);padding:6px 10px;background:var(--bg)}
+.offer{background:var(--ink);color:var(--bg);border:0}
+.offer .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.offer .mut{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.offer h2{color:var(--bg)}
+.ticket{background:var(--bg);color:var(--ink);padding:26px;border-top:6px solid var(--acc)}
+.ticket .big{font:600 64px/1 var(--sans);letter-spacing:-.04em}
+.ticket ul{margin:16px 0 20px}
+.ticket .btn{width:100%}
+.ticket .tiny{font:13px var(--sans);color:var(--ink2);margin-top:10px;text-align:center}
+.faq details summary h3{font-size:18px}
+.faq details p{padding:0 20px 14px;margin:0}
+footer{padding:32px 0 48px;font:14px var(--sans);color:var(--ink2)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.hg,.who,.offer .w{grid-template-columns:minmax(0,1fr)}.g3,.sup{grid-template-columns:minmax(0,1fr)}.win{box-shadow:8px 8px 0 var(--bg2)}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="mark" href="https://moderniza.es"><i></i>moderniza</a>
+  <a class="btn sm pay" href="#apuntarme">Quiero apuntarme</a>
+</div></header>
+
+<div class="hero"><div class="w hg">
+  <div>
+    <h1>Claude para tu negocio</h1>
+    <p class="lede">Aprende a delegar en la inteligencia artificial sin dejar de hacer las cosas a tu manera. Sales con tu propia web y con tu sistema personal para quitarte de encima las tareas que se te atascan. En español, sin palabras raras y contándote la verdad.</p>
+    <div class="cta-row">
+      <a class="btn pay" href="#apuntarme">Apúntate</a>
+      <a class="btn ghost wa" href="#">Pregúntame por WhatsApp</a>
+      <span class="price"><b>50 €</b> IVA incluido · primer grupo, 20 plazas</span>
+    </div>
+    <div class="facts">
+      <span><b>25 vídeos</b> cortos</span>
+      <span><b>4 llamadas</b> en grupo</span>
+      <span>Dudas por WhatsApp, <b>respuesta en menos de 24 h</b></span>
+    </div>
+  </div>
+  <div>
+    <div class="win" aria-label="Ejemplo de conversación con Claude">
+      <div class="bar"><span></span><span></span><span></span><em>Claude · conversación nueva</em></div>
+      <div class="chat">
+        <div class="me"><span class="att">6 facturas de noviembre.pdf</span><br>Soy Paco, tengo un bar. Pásame estas facturas a una tabla para mi gestor: fecha, proveedor, base, IVA y total.</div>
+        <div class="ai"><small>Claude</small>Hecho. Son 6 facturas por 1.135,86 € en total. Ojo: los dos tickets de las fotos llevan el IVA incluido, así que he separado la base. ¿Te lo preparo en Excel?</div>
+        <div class="me">Sí, y ahora contéstame con educación a esta reseña de una estrella.</div>
+      </div>
+    </div>
+    <p class="note">Ejemplo del curso con Bar Paco, un bar inventado para practicar.</p>
+  </div>
+</div></div>
+
+<section><div class="w">
+  <h2>Lo que te llevas al terminar</h2>
+  <p class="mut">Tres cosas, hechas por ti. Lo básico, web incluida, sale con la cuenta gratuita de Claude.</p>
+  <div class="g3">
+    <div class="card"><div class="n">1</div><h3>Tu propia web, a tu nombre</h3><p>Diseñada por ti y publicada a tu nombre, sin intermediarios ni cuotas a nadie. Lo que otros te cobran a partir de 300 €, lo haces tú en una tarde.</p></div>
+    <div class="card"><div class="n">2</div><h3>Tu sistema personal de tareas</h3><p>Claude conectado a tu correo y tus documentos para gestionar lo que se te atasca: correos, contratos, papeles, permisos, facturas o buscar en internet ese producto que necesitas.</p></div>
+    <div class="card"><div class="n">3</div><h3>Saber hacerlo crecer tú solo</h3><p>Cuando algo nuevo te quite tiempo, sabrás añadirlo a tu sistema a tu medida, sin depender de nadie.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="w who">
+  <div>
+    <h2>Para ti si…</h2>
+    <ul class="ok">
+      <li>Tienes un negocio pequeño o eres autónomo.</li>
+      <li>Te manejas con el móvil, pero el ordenador se te hace cuesta arriba.</li>
+      <li>Entiendes qué es la inteligencia artificial, pero no te atreves a dejarle tu trabajo.</li>
+      <li>Has visto tantos cursos y promesas que ya no sabes de cuál fiarte.</li>
+      <li>Quieres ganar tiempo con el papeleo sin pagar programas caros.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>No necesitas</h2>
+    <ul class="ok no">
+      <li>Saber nada de informática. Empezamos creando la cuenta.</li>
+      <li>Renunciar a tu forma de trabajar. Tú decides qué delegas y qué no.</li>
+      <li>Horarios fijos. Ves los vídeos cuando te venga bien.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>El temario</h2>
+  <p class="mut">Vídeos de 3 a 12 minutos. Primero aprendes a hablar con la IA, después la pones a trabajar para tu negocio, creas tu web y aprendes a hacer crecer tu sistema.</p>
+  <div id="mods"></div>
+  <p class="total">Unas 2 h 40 min de vídeo en total. Incluye el kit de prácticas de Bar Paco y una guía en PDF con plantillas para copiar y pegar.</p>
+</div></section>
+
+<section class="alt"><div class="w">
+  <h2>No te quedas solo con los vídeos</h2>
+  <p class="mut">Lo que más cuesta al empezar no es ver el vídeo, es atascarse en casa. Por eso el curso trae ayuda.</p>
+  <div class="sup">
+    <div class="card"><h3>Dudas por WhatsApp o correo</h3><p>Mándame una captura o un audio con tu duda. Te respondo en menos de 24 horas.</p></div>
+    <div class="card"><h3>Una llamada en grupo cada semana</h3><p>Durante el primer mes, los miércoles a las 19:00, 45 minutos por videollamada para resolver dudas en directo.</p>
+      <div class="dates"><span>13 ene</span><span>20 ene</span><span>27 ene</span><span>3 feb</span></div></div>
+    <div class="card"><h3>Material para practicar</h3><p>El kit de Bar Paco (correos, reseñas, facturas, ventas) y la guía en PDF con el semáforo de qué no meter nunca en Claude.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w who">
+  <div>
+    <h2>Quién te enseña</h2>
+    <p>Soy Ángel Rubio. Uso la inteligencia artificial desde hace más de 4 años, y este último año decidí aprender en serio. En los primeros 6 meses cerré mis primeros contratos haciendo webs para empresas muy distintas.</p>
+    <p class="mut">Pero lo que más me ha servido no es eso: me he montado un sistema de agentes que me lleva la mayoría de tareas del día a día. Eso es lo que te enseño a montar a ti, sin tecnicismos y separando lo que sirve de lo que no.</p>
+  </div>
+  <div>
+    <h2>Lo que no te voy a vender</h2>
+    <ul class="ok no">
+      <li>Que te vas a hacer rico con la IA. Vas a ganar tiempo, que no es poco.</li>
+      <li>Que Claude no se equivoca. Se equivoca, y aprenderás a pillarlo.</li>
+      <li>Que sustituye a tu gestor. La factura legal sigue saliendo de tu programa.</li>
+      <li>Que hay que meterle datos privados. Verás qué no darle nunca.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="offer" id="apuntarme"><div class="w">
+  <div>
+    <h2>Primer grupo: abre el 11 de enero</h2>
+    <p class="mut">Las llamadas semanales son en grupo y las dudas las contesto yo, así que solo hay 20 plazas. El precio de 50 € es solo para este primer grupo.</p>
+  </div>
+  <div class="ticket">
+    <div class="big">50 €</div>
+    <p class="tiny">IVA incluido. Sin cuotas ni pagos extra.</p>
+    <ul class="ok">
+      <li>25 vídeos y acceso desde el 11 ene 2027</li>
+      <li>4 llamadas en grupo (13 ene - 3 feb 2027)</li>
+      <li>Dudas por WhatsApp, respuesta en menos de 24 h</li>
+      <li>Kit de prácticas y guía en PDF</li>
+    </ul>
+    <a class="btn pay" href="https://buy.stripe.com/3cIbIUdf11Xw07PeSr57W01">Quiero apuntarme</a>
+    <p class="tiny">Pago seguro con tarjeta a través de Stripe. Recibes la factura por correo.</p>
+  </div>
+</div></section>
+
+<section class="faq"><div class="w">
+  <h2>Preguntas frecuentes</h2>
+  <div id="faq"></div>
+</div></section>
+
+<footer><div class="w">
+  <span>moderniza · <a href="https://moderniza.es">moderniza.es</a></span>
+  <span>WhatsApp: +34 636 56 13 15</span>
+</div></footer>
+
+<script>
+{
+const WA='https://wa.me/34636561315?text='+encodeURIComponent('Hola, quiero apuntarme al curso de Claude para mi negocio');
+for(const a of document.querySelectorAll('a.wa')){a.href=WA;a.target='_blank';a.rel='noopener'}
+const mods=[
+ ['Empieza aquí','13 min',[['0.1','Bienvenida: la verdad sobre la IA','4 min'],['0.2','Crea tu cuenta gratis de Claude','5 min'],['0.3','Qué es una IA, explicado en cristiano','4 min']]],
+ ['Cómo hablar con una IA','35 min',[['1.1','Los «prompts» no son ninguna llave maestra','6 min'],['1.2','Tu hijo el informático','6 min'],['1.3','Tu contexto personal','8 min'],['1.4','El semáforo: tú decides qué le das','5 min'],['1.5','No te calientes la cabeza: escribe y corrige','6 min'],['1.6','Háblale con la voz, también desde el móvil','4 min']]],
+ ['La IA trabajando para tu negocio','61 min',[['2.1','El contexto de tu negocio','8 min'],['2.2','Enséñale ejemplos y referencias','5 min'],['2.3','Correos y reseñas con tu tono','8 min'],['2.4','Papeleo: contratos, documentos y permisos','8 min'],['2.5','Facturas y números a una tabla','8 min'],['2.6','Que busque por ti en internet','5 min'],['2.7','Conecta tu correo para que aprenda de ti','8 min'],['2.8','Organiza tu semana con tu calendario','6 min'],['2.9','Tu sistema básico, montado','5 min']]],
+ ['Tu web desde cero','35 min',[['3.1','Qué necesita tu web','5 min'],['3.2','Claude te hace la web a tu gusto','12 min'],['3.3','Publícala a tu nombre, sin intermediarios','12 min'],['3.4','Haz cambios tú solo','6 min']]],
+ ['Escala tu sistema','18 min',[['4.1','Hasta dónde se puede llegar: dos sistemas de verdad','8 min'],['4.2','Más conectores, skills y planes','6 min'],['4.3','Tu plan y el siguiente nivel','4 min']]]
+];
+document.getElementById('mods').innerHTML=mods.map((m,i)=>`<details${i===0?' open':''}><summary><h3>Módulo ${i} · ${m[0]}</h3><span class="t">${m[2].length} vídeo${m[2].length>1?'s':''} · ${m[1]}</span></summary><ol class="vids">${m[2].map(v=>`<li><b>${v[0]}</b><span>${v[1]}</span><span class="d">${v[2]}</span></li>`).join('')}</ol></details>`).join('');
+const faq=[
+ ['¿Tengo que pagar Claude?','No. Lo básico, web incluida, lo haces con la cuenta gratuita. Si quieres llevar tu sistema más lejos, hay planes de pago de Claude: te explico qué te da cada uno y tú decides si te compensa. Yo no me llevo nada por ello.'],
+ ['Casi no uso el ordenador. ¿Podré seguirlo?','Sí, está pensado para eso. Empezamos creando la cuenta, y cada vídeo va despacio. Si te atascas, me mandas una captura por WhatsApp.'],
+ ['¿Cuánto tiempo necesito?','Unas 2 h 40 min de vídeo, más lo que tardes en practicar con tu negocio. Puedes ir a un módulo por semana, al ritmo de las llamadas.'],
+ ['¿Y si no puedo ir a una llamada?','No pasa nada. Me mandas la duda por WhatsApp y te respondo en menos de 24 horas.'],
+ ['¿Es seguro meter datos de mi negocio?','En el curso verás un semáforo con lo que nunca debes meter: DNI, cuentas bancarias, datos de salud o de clientes con nombre.'],
+ ['¿Cómo pago?','Pulsa «Quiero apuntarme» y paga con tarjeta en la página segura de Stripe. Te llega la factura por correo y yo te escribo con los pasos para empezar. Si prefieres otra forma de pago, pregúntame por WhatsApp.']
+];
+document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary><h3>${f[0]}</h3></summary><p>${f[1]}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
