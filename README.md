@@ -6,6 +6,7 @@ HTML, CSS y JS a mano, sin dependencias. Cada push a una rama genera una vista p
 ## Qué hay en cada sitio
 
 - `index.html`: la página. `css/estilos.css` y `js/sitio.js`: estilos y animaciones, compartidos con `gracias/` y `privacidad/` (solo el CSS).
+- `preguntas/`: todas las preguntas, con las respuestas a la vista para que buscadores y asistentes citen bien los precios. Si cambia un precio o una condición, cámbialo aquí el mismo día. Está en `sitemap.xml`.
 - `fonts/`: Parkinsans y Host Grotesk, más tres tipografías recortadas a las letras de la portada. Si cambias un texto de la portada en esos mundos, hay que volver a recortarlas.
 - `img/portada-*.webp`: escenas 3D hechas con Blender (`-v` es la versión vertical). Son negocios de ejemplo, no clientes.
 - Cada foto grande va en `.avif` (lo que cargan los navegadores actuales) y en `.webp` (reserva): si cambias una, cambia las dos. `img/mini-*.webp` son las miniaturas de la maqueta en 3D de «Monta la tuya».

@@ -306,7 +306,7 @@ figcaption{margin-top:12px;font-size:15px;color:var(--gris);text-align:center}
 .preguntas{padding-block:clamp(84px,10vw,160px)}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(26px,5vw,96px)}
 .dos h2{align-self:start;position:sticky;top:110px;font-size:clamp(36px,4.6vw,70px)}
-details{border-top:1.5px solid var(--tinta)}details:last-child{border-bottom:1.5px solid var(--tinta)}
+details{border-top:1.5px solid var(--tinta)}details:last-of-type{border-bottom:1.5px solid var(--tinta)}
 summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font:500 clamp(19px,1.6vw,25px)/1.25 var(--tit);letter-spacing:-.02em}
 summary::-webkit-details-marker{display:none}
 summary i{flex:none;position:relative;width:10px;height:30px;transition:transform .5s var(--sale)}
@@ -340,6 +340,18 @@ details p{padding:0 50px 26px 0;color:var(--gris);max-width:40em}
   .caso{height:auto}.caso-fijo{position:relative}
 }
 .guia{opacity:var(--go,1)}
+
+/* ───── Todas las preguntas (preguntas/): respuestas siempre a la vista ───── */
+.todas .inicio-preg{padding-block:clamp(56px,8vw,120px) clamp(48px,6vw,90px)}
+.inicio-preg h1{font-size:clamp(42px,7vw,108px);max-width:9em}
+.inicio-preg p{margin-top:22px;max-width:34em;font-size:clamp(18px,1.4vw,22px)}
+.bloque{padding-bottom:clamp(64px,8vw,130px)}
+.bloque article{border-top:1.5px solid var(--tinta);padding:22px 0 30px}
+.bloque h3{font-size:clamp(20px,1.7vw,26px);line-height:1.2;letter-spacing:-.02em;margin-bottom:10px}
+.bloque p,.bloque li{max-width:40em;color:var(--gris)}.bloque p+p{margin-top:10px}
+.bloque ul{padding-left:20px}.bloque li{padding:3px 0}
+.todas .contacto{padding-bottom:clamp(84px,11vw,180px)}
+.mas{margin-top:26px}
 
 /* ───── Páginas sueltas: privacidad y gracias ───── */
 .suelta .barra{position:sticky;top:0}
