@@ -7,7 +7,7 @@
   // Prepara dist/ antes de cada dev, preview y deploy. Sin dist/ recién hecho, wrangler falla y no se publica nada.
   "build": {
     "command": "node construir.mjs",
-    "watch_dir": ["index.html", "gracias", "privacidad", "css", "js", "img", "fonts", "promo", "worker.js", "construir.mjs"]
+    "watch_dir": ["index.html", "gracias", "preguntas", "sitemap.xml", "robots.txt", "privacidad", "css", "js", "img", "fonts", "promo", "worker.js", "construir.mjs"]
   },
   "assets": {
     "directory": "./dist",
